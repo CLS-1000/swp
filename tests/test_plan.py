@@ -111,3 +111,56 @@ def test_plan_cli_matches_symptom_and_writes_file(tmp_path, capsys):
 def test_plan_cli_unknown_pack(capsys):
     assert main(["plan", "squeaky brakes"]) == 1
     assert "no pack matches" in capsys.readouterr().err
+
+
+def test_null_verify_and_bad_prep_title():
+    data = copy.deepcopy(raw())
+    data["verify"] = None
+    assert check_pack(data) == [] and Pack(data).verify == []
+    plan_markdown(Pack(data))  # must not crash
+    for title, needle in ((7, "non-empty string"), ("Step 1 prep", "digits in title")):
+        bad = copy.deepcopy(raw())
+        bad["prep"]["title"] = title
+        assert any(needle in p for p in check_pack(bad)), check_pack(bad)
+
+
+def test_plan_numbers_steps_from_the_start_gate():
+    data = copy.deepcopy(raw())
+    data["gates"].reverse()  # start gate is now last in the array
+    md = plan_markdown(Pack(data))
+    assert "### [Step 1 — DTCs captured]" in md
+
+
+def test_numeric_gates_show_criteria_or_unverified(tmp_path):
+    pack = load_pack(REPO / "packs" / "no_start_crank.json")
+    md = plan_markdown(pack, kb_path=tmp_path / "none.db")
+    assert md.count("UNVERIFIED") == 3
+    assert "**Measure:** battery voltage in V, cranking." in md
+    assert "Pass means the reading is >= the spec" in md
+
+
+def test_fix_procedures_depressurize_first_and_verify_restores():
+    pack = load_pack(PACK_PATH)
+    for code in pack.data["procedures"]:
+        assert "Release the leak-tester pressure" in pack.procedure(code)["steps"][0]
+    assert "remove the leak tester" in pack.verify[0]
+
+
+def test_chat_shows_prep_when_flow_starts():
+    from spw.chat import ChatSession
+    from spw.gates.pack import load_packs
+    from spw.gates.plan import prep_text
+
+    session = ChatSession(load_packs(REPO / "packs"), REPO / "nonexistent.db", llm=None, diag_db=None)
+    turn = session.turn("2007 audi a4 loud hiss when accelerating")
+    assert prep_text(load_pack(PACK_PATH)) in turn.reply
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="node not installed")
+def test_js_prep_text_matches_python():
+    from spw.gates.plan import prep_text
+
+    script = "const G=require(process.argv[1]);process.stdout.write(JSON.stringify(G.prepText(require(process.argv[2]))));"
+    out = subprocess.run(["node", "-e", script, str(REPO / "web" / "gates.js"), str(PACK_PATH)],
+                         capture_output=True, text=True, check=True).stdout
+    assert json.loads(out) == prep_text(load_pack(PACK_PATH))

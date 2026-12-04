@@ -3,7 +3,7 @@
 **Vehicle:** 2007 Audi A4 2.0T quattro (B7), 6-speed manual  
 **Pack:** `boost_leak_hiss`
 
-Work the diagnosis in order. Each step either sends you to a fix or to the next step, so you only repair the part that actually failed.
+Start at step one and follow the arrow under each step to the next one. Every step ends at a fix or at another step, so you only repair the part that actually failed.
 
 ## [Before You Start]
 
@@ -102,13 +102,14 @@ Leak is at an intercooler coupler or clamp. Replace the coupler and clamps, clea
 - Screwdriver or socket for the clamps
 - Brake cleaner and a rag
 
-1. Take a phone photo of how the coupler is turned and where each clamp sits.
-2. Loosen both clamps and work the coupler off. If it's stuck, twist it while pulling.
-3. Wipe the oil off both pipe ends with brake cleaner and a rag. Oil makes couplers slide off under boost.
-4. Check the pipe ends for cracks while they're exposed.
-5. Slide the new coupler on, push it all the way onto each pipe, and set each clamp just behind the raised bead on the pipe.
-6. Tighten firmly without crushing the coupler. Recheck silicone couplers after a few drives.
-7. Re-run the leak test.
+1. Release the leak-tester pressure and disconnect the air supply before you loosen or remove anything.
+2. Take a phone photo of how the coupler is turned and where each clamp sits.
+3. Loosen both clamps and work the coupler off. If it's stuck, twist it while pulling.
+4. Wipe the oil off both pipe ends with brake cleaner and a rag. Oil makes couplers slide off under boost.
+5. Check the pipe ends for cracks while they're exposed.
+6. Slide the new coupler on, push it all the way onto each pipe, and set each clamp just behind the raised bead on the pipe.
+7. Tighten firmly without crushing the coupler. Recheck silicone couplers after a few drives.
+8. Re-run the leak test.
 
 **Time:** about 30–60 minutes
 
@@ -125,12 +126,13 @@ Leak is at the charge pipe to the throttle body. Replace the O-ring and clip, or
 - Flathead screwdriver for clips
 - Clean engine oil for the O-ring
 
-1. Remove the engine cover and follow the pipe from the intercooler up to the throttle body.
-2. Unplug any sensor on the pipe and pop off any clips holding it.
-3. Release the clip or clamp at the throttle body end and pull the pipe straight off.
-4. Check the pipe for cracks, especially at molded joints and brackets, and check the O-ring for flat spots or tears.
-5. Replace the O-ring (lightly oiled) or the whole pipe. Push it in until it seats fully and the clip locks.
-6. Re-run the leak test.
+1. Release the leak-tester pressure and disconnect the air supply before you loosen or remove anything.
+2. Remove the engine cover and follow the pipe from the intercooler up to the throttle body.
+3. Unplug any sensor on the pipe and pop off any clips holding it.
+4. Release the clip or clamp at the throttle body end and pull the pipe straight off.
+5. Check the pipe for cracks, especially at molded joints and brackets, and check the O-ring for flat spots or tears.
+6. Replace the O-ring (lightly oiled) or the whole pipe. Push it in until it seats fully and the clip locks.
+7. Re-run the leak test.
 
 **Time:** about 30–90 minutes
 
@@ -147,14 +149,15 @@ Leak is at the diverter valve. Replace it with the updated OEM valve or an after
 
 - Torx bits that fit the valve screws
 
-1. Disconnect the battery's negative terminal.
-2. Remove whatever blocks access to the valve, such as the engine cover and intake pieces.
-3. Unplug the valve's electrical connector.
-4. Remove the valve's screws and pull it straight out.
-5. Inspect the diaphragm. If it's torn or stretched, this is your leak.
-6. Clean the mounting face and fit the new valve with its gasket or O-ring seated.
-7. Tighten the screws evenly and only snug. They usually thread into aluminum and strip easily.
-8. Plug the connector back in, reconnect the battery, and re-run the leak test.
+1. Release the leak-tester pressure and disconnect the air supply before you loosen or remove anything.
+2. Disconnect the battery's negative terminal.
+3. Remove whatever blocks access to the valve, such as the engine cover and intake pieces.
+4. Unplug the valve's electrical connector.
+5. Remove the valve's screws and pull it straight out.
+6. Inspect the diaphragm. If it's torn or stretched, this is your leak.
+7. Clean the mounting face and fit the new valve with its gasket or O-ring seated.
+8. Tighten the screws evenly and only snug. They usually thread into aluminum and strip easily.
+9. Plug the connector back in, reconnect the battery, and re-run the leak test.
 
 **Time:** about 30–60 minutes
 
@@ -174,16 +177,18 @@ Intercooler tank or core is cracked. Replace the intercooler with new couplers a
 - Trim-clip removal tool
 - Torque wrench for the lug nuts
 
-1. Disconnect the battery's negative terminal.
-2. Raise the car onto jack stands and remove the wheel on the intercooler side.
-3. Remove the wheel well liner and the lower splash shield.
-4. Remove the front bumper cover if your car needs it for access. Look up the bumper-cover removal for your model.
-5. Loosen the couplers on both intercooler ends and pull them off.
-6. Remove the intercooler's mounting bolts and brackets, then work it out. Watch for sensor lines and brackets nearby.
-7. Move any brackets or rubber mounts over to the new intercooler.
-8. Install it with new couplers and clamps on clean, oil-free pipe ends.
-9. Re-run the leak test before closing everything up.
-10. Reinstall the bumper cover, splash shield, liner and wheel. Torque the lug nuts to spec in a star pattern.
+1. Release the leak-tester pressure and disconnect the air supply before you loosen or remove anything.
+2. Disconnect the battery's negative terminal.
+3. Raise the car onto jack stands and remove the wheel on the intercooler side.
+4. Remove the wheel well liner and the lower splash shield.
+5. Remove the front bumper cover if your car needs it for access. Look up the bumper-cover removal for your model.
+6. Loosen the couplers on both intercooler ends and pull them off.
+7. Remove the intercooler's mounting bolts and brackets, then work it out. Watch for sensor lines and brackets nearby.
+8. Move any brackets or rubber mounts over to the new intercooler.
+9. Install it with new couplers and clamps on clean, oil-free pipe ends.
+10. Re-run the leak test before closing everything up.
+11. Reinstall the bumper cover, splash shield, liner and wheel. Torque the lug nuts to spec in a star pattern, then lower the car.
+12. Reconnect the battery's negative terminal.
 
 **Time:** about 2–4 hours
 
@@ -196,7 +201,9 @@ Intercooler tank or core is cracked. Replace the intercooler with new couplers a
 
 ## [After Any Fix]
 
-1. Clear the codes with a scanner or VCDS.
-2. Test drive and listen. The hiss should be gone.
-3. If you can log data, do a pull in a middle gear and check that actual boost tracks requested boost.
-4. Recheck the clamps after your next few drives.
+1. Release the tester pressure, remove the leak tester, and refit the intake pipe to the turbo inlet with its clamp tight.
+2. Reinstall the engine cover and anything else you removed, and make sure the battery is reconnected.
+3. Clear the codes with a scanner or VCDS.
+4. Test drive and listen. The hiss should be gone.
+5. If you can log data, do a pull in a middle gear and check that actual boost tracks requested boost.
+6. Recheck the clamps after your next few drives.

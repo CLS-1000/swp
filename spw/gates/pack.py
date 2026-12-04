@@ -61,7 +61,7 @@ class Pack:
 
     @property
     def verify(self) -> list[str]:
-        return list(self.data.get("verify", []))
+        return list(self.data.get("verify") or [])
 
     def matches_symptom(self, text: str) -> bool:
         return any(re.search(p, text, re.IGNORECASE) for p in self.data.get("symptoms", []))
@@ -175,6 +175,10 @@ def _check_service_plan(data: dict[str, Any], terminals: dict[str, str]) -> list
         if not isinstance(prep, dict):
             problems.append("prep: must be an object")
         else:
+            if "title" in prep and (not isinstance(prep["title"], str) or not prep["title"].strip()):
+                problems.append("prep.title: must be a non-empty string")
+            elif re.search(r"\d", str(prep.get("title", ""))):
+                problems.append("prep.title: digits in title")
             problems += _check_text_list("prep.tools", prep.get("tools"))
             problems += _check_text_list("prep.steps", prep.get("steps"), required=True)
     procedures = data.get("procedures", {})

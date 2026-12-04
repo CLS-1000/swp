@@ -10,6 +10,7 @@ import re
 from pathlib import Path
 from typing import Any
 
+from spw import KB_PATH
 from spw.gates.pack import TERMINAL_RE, Pack
 
 OUTCOME_WORD = {"YES": "Yes", "NO": "No", "PASS": "Pass", "FAIL": "Fail", "LOW": "Low", "HIGH": "High"}
@@ -43,33 +44,81 @@ def procedure_text(pack: Pack, code: str) -> str:
     return "\n".join(lines)
 
 
+def prep_text(pack: Pack) -> str:
+    """Plain-text preparation shown before the first step of an interactive flow (empty if none)."""
+    prep = pack.prep
+    if not prep:
+        return ""
+    lines = [prep.get("title", "Before You Start") + ":"]
+    if prep.get("tools"):
+        lines.append("Tools: " + "; ".join(prep["tools"]))
+    lines += [f"{i}. {step}" for i, step in enumerate(prep["steps"], 1)]
+    return "\n".join(lines)
+
+
+def plan_order(pack: Pack) -> list[str]:
+    """Gate ids in walk order from the start gate (breadth first), not JSON array order."""
+    order: list[str] = []
+    queue = [pack.start]
+    while queue:
+        gid = queue.pop(0)
+        if gid in order or gid not in pack.gates:
+            continue
+        order.append(gid)
+        queue += [t for t in pack.gates[gid]["next"].values() if t in pack.gates]
+    return order + [g for g in pack.order if g not in order]
+
+
+def _criteria(gate: dict[str, Any], vehicle: str, kb_path: str | Path) -> list[str]:
+    """Decision criteria for a numeric gate: what to measure, the cited spec (or UNVERIFIED), what each branch means."""
+    from spw.extract import parse_vehicle
+    from spw.gates.engine import COND_LABEL
+    from spw.specs import Vehicle, resolve
+
+    veh = parse_vehicle(vehicle) if vehicle else None
+    res = resolve(gate, Vehicle(*veh) if veh else Vehicle(), kb_path)
+    what = f"**Measure:** {gate.get('quantity', gate['title'])} in {gate['unit']}, {COND_LABEL[gate['condition']]}."
+    if res.usable:
+        spec = f"**Spec:** {res.spec.describe()}"  # type: ignore[union-attr]
+    elif res.status == "CONFLICT":
+        spec = "**Spec:** CONFLICT — sources disagree: " + "; ".join(c.describe() for c in res.candidates)
+    else:
+        spec = "**Spec:** UNVERIFIED — no cited spec. Get it from your vehicle's manual before choosing a branch."
+    if gate["type"] == "threshold":
+        rule = f"Pass means the reading is {gate['op']} the spec; anything else is Fail."
+    else:
+        rule = "Low means below the spec range, Pass means inside it, High means above it."
+    return [what, "", spec, "", rule, ""]
+
+
 def terminal_full_text(pack: Pack, code: str) -> str:
     base = pack.terminal_text(code)
     proc = procedure_text(pack, code)
     return f"{base}\n\n{proc}" if proc else base
 
 
-def _target_label(pack: Pack, target: str) -> str:
+def _target_label(pack: Pack, target: str, order: list[str]) -> str:
     m = TERMINAL_RE.match(target)
     if m:
         proc = pack.procedure(m.group(1))
         return f"go to {_bracket(proc['title'])}" if proc else f"stop: {pack.terminal_text(m.group(1))}"
-    return f"go to step {pack.order.index(target) + 1}"
+    return f"go to step {order.index(target) + 1}"
 
 
 def _bracket(title: str) -> str:
     return title if title.startswith("[") else f"[{title}]"
 
 
-def plan_markdown(pack: Pack, vehicle: str = "") -> str:
+def plan_markdown(pack: Pack, vehicle: str = "", kb_path: str | Path = KB_PATH) -> str:
     """The whole service plan for a pack as one markdown document."""
     out: list[str] = [f"# {_bracket('Service Plan — ' + pack.data.get('title', pack.id))}", ""]
     meta = [f"**Pack:** `{pack.id}`"]
     if vehicle:
         meta.insert(0, f"**Vehicle:** {vehicle}")
     out += ["  \n".join(meta), ""]
-    out += ["Work the diagnosis in order. Each step either sends you to a fix or to the next step, "
-            "so you only repair the part that actually failed.", ""]
+    order = plan_order(pack)
+    out += ["Start at step one and follow the arrow under each step to the next one. "
+            "Every step ends at a fix or at another step, so you only repair the part that actually failed.", ""]
 
     prep: dict[str, Any] | None = pack.prep
     if prep:
@@ -79,13 +128,15 @@ def plan_markdown(pack: Pack, vehicle: str = "") -> str:
         out += [f"{i}. {s}" for i, s in enumerate(prep["steps"], 1)] + [""]
 
     out += [f"## {_bracket('Diagnosis')}", ""]
-    for n, gid in enumerate(pack.order, 1):
+    for n, gid in enumerate(order, 1):
         g = pack.gates[gid]
         out += [f"### {_bracket(f'Step {n} — ' + g['title'])}", "", g["instruction"], ""]
+        if g["type"] != "boolean":
+            out += _criteria(g, vehicle, kb_path)
         if g.get("risk"):
             out += [f"**Risk:** {g['risk']}", ""]
         out += [f"**Safeguard:** {g['safeguard']}", ""]
-        out += [f"- **{OUTCOME_WORD.get(o, o)}** → {_target_label(pack, t)}" for o, t in g["next"].items()] + [""]
+        out += [f"- **{OUTCOME_WORD.get(o, o)}** → {_target_label(pack, t, order)}" for o, t in g["next"].items()] + [""]
 
     codes = [c for c in pack.data.get("terminals", {}) if pack.procedure(c)]
     if codes:

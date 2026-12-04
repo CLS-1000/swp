@@ -109,6 +109,14 @@
     return "about " + h[0] + "–" + h[1] + " hours";
   }
   function numbered(list) { return list.map(function (x, i) { return (i + 1) + ". " + x; }); }
+  // mirrors spw/gates/plan.py prep_text
+  function prepText(pack) {
+    var p = pack.prep;
+    if (!p) return "";
+    var lines = [(p.title || "Before You Start") + ":"];
+    if (p.tools && p.tools.length) lines.push("Tools: " + p.tools.join("; "));
+    return lines.concat(numbered(p.steps)).join("\n");
+  }
   // mirrors spw/gates/plan.py terminal_full_text
   function terminalText(pack, code) {
     var base = (pack.terminals || {})[code] || code, p = (pack.procedures || {})[code];
@@ -135,6 +143,6 @@
     });
     return out;
   }
-  root.SPWGates = {Engine: Engine, evaluate: evaluate, simulate: simulate, terminalText: terminalText, COND: COND};
+  root.SPWGates = {Engine: Engine, evaluate: evaluate, simulate: simulate, terminalText: terminalText, prepText: prepText, COND: COND};
   if (typeof module !== "undefined") module.exports = root.SPWGates;
 })(typeof window !== "undefined" ? window : globalThis);

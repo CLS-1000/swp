@@ -133,6 +133,7 @@
         "Brake cleaner and a rag"
       ],
       "steps": [
+        "Release the leak-tester pressure and disconnect the air supply before you loosen or remove anything.",
         "Take a phone photo of how the coupler is turned and where each clamp sits.",
         "Loosen both clamps and work the coupler off. If it's stuck, twist it while pulling.",
         "Wipe the oil off both pipe ends with brake cleaner and a rag. Oil makes couplers slide off under boost.",
@@ -156,6 +157,7 @@
         "Clean engine oil for the O-ring"
       ],
       "steps": [
+        "Release the leak-tester pressure and disconnect the air supply before you loosen or remove anything.",
         "Remove the engine cover and follow the pipe from the intercooler up to the throttle body.",
         "Unplug any sensor on the pipe and pop off any clips holding it.",
         "Release the clip or clamp at the throttle body end and pull the pipe straight off.",
@@ -178,6 +180,7 @@
         "Torx bits that fit the valve screws"
       ],
       "steps": [
+        "Release the leak-tester pressure and disconnect the air supply before you loosen or remove anything.",
         "Disconnect the battery's negative terminal.",
         "Remove whatever blocks access to the valve, such as the engine cover and intake pieces.",
         "Unplug the valve's electrical connector.",
@@ -205,6 +208,7 @@
         "Torque wrench for the lug nuts"
       ],
       "steps": [
+        "Release the leak-tester pressure and disconnect the air supply before you loosen or remove anything.",
         "Disconnect the battery's negative terminal.",
         "Raise the car onto jack stands and remove the wheel on the intercooler side.",
         "Remove the wheel well liner and the lower splash shield.",
@@ -214,7 +218,8 @@
         "Move any brackets or rubber mounts over to the new intercooler.",
         "Install it with new couplers and clamps on clean, oil-free pipe ends.",
         "Re-run the leak test before closing everything up.",
-        "Reinstall the bumper cover, splash shield, liner and wheel. Torque the lug nuts to spec in a star pattern."
+        "Reinstall the bumper cover, splash shield, liner and wheel. Torque the lug nuts to spec in a star pattern, then lower the car.",
+        "Reconnect the battery's negative terminal."
       ],
       "labor_hours": [
         2,
@@ -223,6 +228,8 @@
     }
   },
   "verify": [
+    "Release the tester pressure, remove the leak tester, and refit the intake pipe to the turbo inlet with its clamp tight.",
+    "Reinstall the engine cover and anything else you removed, and make sure the battery is reconnected.",
     "Clear the codes with a scanner or VCDS.",
     "Test drive and listen. The hiss should be gone.",
     "If you can log data, do a pull in a middle gear and check that actual boost tracks requested boost.",
