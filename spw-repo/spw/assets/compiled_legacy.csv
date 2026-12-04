@@ -1,4 +1,4 @@
-cluster_id,make,model_like,year_from,year_to,note
+cluster_id,make,model_like,year_from,year_to,note,wheelbase
 LS-GEN4,Chevrolet,Silverado%,1999,2013,5.3 / 6.0 / 6.2 V8 — 4.3 V6 excluded
 LS-GEN4,Chevrolet,Tahoe,2000,2012,4.8 / 5.3 / 6.2 V8
 LS-GEN4,Chevrolet,Suburban,2000,2012,5.3 / 6.0 V8 — 2500 is 6.0
@@ -180,13 +180,18 @@ EJ25T,Subaru,Legacy,2005,2012,GT turbo only
 EJ25T,Subaru,Outback,2005,2009,XT turbo only
 FB25,Subaru,Forester,2011,2012,2.5 FB — chain drive replaces EJ belt
 FB20,Subaru,Impreza,2012,2012,2.0 FB
+EA113-20T,Audi,A4,2006,2009,2.0T FSI (BPG/BWT) — B7 sedan/Avant/Cabrio,104.3
+EA113-20T,Audi,A3,2006,2008,2.0T FSI (BPY)
+EA113-20T,Volkswagen,Jetta,2006,2008,GLI / 2.0T only (BPY)
+EA113-20T,Volkswagen,Passat,2006,2008,2.0T option (BPY)
+EA113-20T,Volkswagen,Eos,2007,2008,2.0T (BPY)
 EA888-G2,Volkswagen,Golf,2009,2012,GTI 2.0 TSI only
 EA888-G2,Volkswagen,Jetta,2009,2012,GLI 2.0 TSI only
 EA888-G2,Volkswagen,Passat,2009,2012,2.0 TSI option
 EA888-G2,Volkswagen,CC,2009,2012,2.0 TSI
 EA888-G2,Volkswagen,Tiguan,2009,2012,2.0 TSI — sole engine
-EA888-G2,Volkswagen,Eos,2007,2012,2.0 TSI
-EA888-G2,Audi,A4,2009,2012,2.0 TFSI
+EA888-G2,Volkswagen,Eos,2009,2012,2.0 TSI
+EA888-G2,Audi,A4,2009,2012,2.0 TFSI,110.6
 EA888-G2,Audi,A3,2009,2012,2.0 TFSI
 EA888-G2,Audi,A5,2009,2012,2.0 TFSI
 EA888-G2,Audi,Q5,2009,2012,2.0 TFSI

@@ -249,3 +249,16 @@ class TestModernLookups:
         structural = [d for d in donors if d.cluster_type == "structural"]
         assert structural
         assert all(d.qualifier != "—" for d in structural)
+
+
+def test_b7_a4_is_ea113_not_ea888():
+    """2007 A4 2.0T (B7, 104.3in) runs the EA113 2.0T FSI; EA888 only from the B8 (110.6in)."""
+    con = sqlite3.connect(str(SHIPPED_DB))
+    rows = con.execute(
+        """SELECT v.wheelbase, m.cluster_id FROM vehicles v JOIN membership m ON m.vehicle_id=v.id
+           WHERE v.make='Audi' AND v.model='A4' AND m.scope='engine-loop'
+             AND v.year_start<=2007 AND v.year_end>=2007"""
+    ).fetchall()
+    con.close()
+    assert rows and {c for _, c in rows} == {"EA113-20T"}
+    assert all(wb == "104.3" for wb, _ in rows)

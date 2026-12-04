@@ -100,6 +100,7 @@
     if (k === "NEED_SPEC") return {kind: k, text: "No cited spec — confirm from your manual. UNVERIFIED. Enter the spec you trust.", gate: g};
     var sp = this.spec(s, g).spec, line = "";
     if (g.type !== "boolean") line = "\nSpec: " + (sp ? "" : "UNVERIFIED — no cited spec, confirm from your manual.");
+    if (g.safeguard) line += "\nSafeguard: " + g.safeguard;
     return {kind: k, gate: g, text: g.instruction + line};
   };
   function simulate(pack, specs, script) {

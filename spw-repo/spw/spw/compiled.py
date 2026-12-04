@@ -115,7 +115,10 @@ def apply_compiled(db_path: str | Path, assets_dir: str | Path) -> dict:
     empty_rules: list[str] = []
     for row in _read_csv(legacy_path):
         cid = row["cluster_id"]
-        rule = f"{cid} <- {row['make']} {row['model_like']}"
+        # optional wheelbase pins a rule to one generation when an EDC row's
+        # year span overlaps two (e.g. B7 vs B8 A4 both reaching 2009)
+        wheelbase = (row.get("wheelbase") or "").strip()
+        rule = f"{cid} <- {row['make']} {row['model_like']}" + (f" @{wheelbase}" if wheelbase else "")
         if cid not in known:
             unknown.append(rule)
             continue
@@ -123,9 +126,11 @@ def apply_compiled(db_path: str | Path, assets_dir: str | Path) -> dict:
             """INSERT INTO membership(vehicle_id,cluster_id,scope,confidence,note)
                SELECT id,?,?,?,? FROM vehicles
                WHERE make=? AND model LIKE ? AND source<>'compiled'
-                 AND year_start<=? AND year_end>=?""",
+                 AND year_start<=? AND year_end>=?
+                 AND (?='' OR wheelbase=?)""",
             (cid, "engine-loop", "compiled", row["note"], row["make"],
-             row["model_like"], int(row["year_to"]), int(row["year_from"])),
+             row["model_like"], int(row["year_to"]), int(row["year_from"]),
+             wheelbase, wheelbase),
         )
         if cur.rowcount:
             n_legacy += cur.rowcount
