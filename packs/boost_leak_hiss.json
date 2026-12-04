@@ -1,0 +1,72 @@
+{
+  "id": "boost_leak_hiss",
+  "title": "Hiss under boost (boost leak)",
+  "ecu_family": "bosch_med9_1",
+  "symptoms": [
+    "hiss\\w*.*(ac+el|boost|gas|throttle|load|power)",
+    "(ac+el|boost|gas|throttle).*hiss",
+    "boost[- ]?leak"
+  ],
+  "start": "DTCS",
+  "terminals": {
+    "CAPTURE_DTCS": "DTCs not captured yet. Pull and record codes from every module before anything else.",
+    "NOT_BOOST": "The noise doesn't follow boost, so this is probably not a charge-air leak. Check for an exhaust leak at the downpipe and flex section, a loose wheel well liner, or the PCV system next.",
+    "NO_LEAK_FOUND": "The charge system holds pressure with no leak found. Recheck the coupler clamps under load, then look at the exhaust side and the turbo itself.",
+    "FIX_COUPLER": "Leak is at an intercooler coupler or clamp. Replace the coupler and clamps, clean the oil off both pipe ends, seat each clamp just behind the pipe bead, then retest.",
+    "FIX_CHARGE_PIPE": "Leak is at the charge pipe to the throttle body. Replace the O-ring and clip, or the whole pipe if it's cracked, make sure it seats and locks, then retest.",
+    "FIX_DV": "Leak is at the diverter valve. Replace it with the updated OEM valve or an aftermarket metal-piston valve, tighten its screws evenly and only snug into the aluminum, then retest.",
+    "FIX_INTERCOOLER": "Intercooler tank or core is cracked. Replace the intercooler with new couplers and clamps. Expect to take the front bumper cover off. Retest before closing up.",
+    "LEAK_ELSEWHERE": "There's a leak, but not at the usual four spots. Spray every other joint from the turbo outlet to the intake manifold, including vacuum lines and sensor ports."
+  },
+  "gates": [
+    {
+      "id": "DTCS", "type": "boolean", "title": "DTCs captured",
+      "instruction": "Scan every module and write down all stored and pending codes. Underboost and lean codes back up a leak. Do not clear anything.",
+      "safeguard": "Do not disconnect the battery or clear codes until every DTC is recorded.",
+      "captures_dtcs": true,
+      "next": {"YES": "BOOST_ONLY", "NO": "TERMINAL-CAPTURE_DTCS"}
+    },
+    {
+      "id": "BOOST_ONLY", "type": "boolean", "title": "Hiss follows boost",
+      "condition": "RUNNING",
+      "instruction": "On a test drive, does the hiss come on only when you accelerate, stop the moment you lift off the gas, and stay quiet at idle?",
+      "safeguard": "Have a helper listen, or listen yourself only where it's safe and legal. Don't do hard pulls on a suspected leak.",
+      "next": {"YES": "LEAKTEST", "NO": "TERMINAL-NOT_BOOST"}
+    },
+    {
+      "id": "LEAKTEST", "type": "boolean", "title": "Leak found on the pressure test",
+      "condition": "KEY_OFF",
+      "instruction": "Engine cold and off. Take the intake pipe off the turbo inlet, cap the inlet with a leak tester, and pressurize to the test pressure from your manual. Some slow seepage past the turbo and valves is normal. Is there a loud hiss or fast pressure drop?",
+      "safeguard": "Engine off the whole time. Don't go over the manual's test pressure, and keep your face away from the couplers while pressurized.",
+      "next": {"YES": "COUPLER", "NO": "TERMINAL-NO_LEAK_FOUND"}
+    },
+    {
+      "id": "COUPLER", "type": "boolean", "title": "Bubbles at an intercooler coupler or clamp",
+      "condition": "KEY_OFF",
+      "instruction": "Turn the wheel full left and fold back the front of the passenger wheel well liner. Spray soapy water on every intercooler coupler and clamp. Any bubbles?",
+      "safeguard": "Car on jack stands if you're under it, never just the jack.",
+      "next": {"YES": "TERMINAL-FIX_COUPLER", "NO": "CHARGEPIPE"}
+    },
+    {
+      "id": "CHARGEPIPE", "type": "boolean", "title": "Bubbles at the charge pipe or throttle body joint",
+      "condition": "KEY_OFF",
+      "instruction": "Follow the charge pipe from the intercooler up to the throttle body and spray every joint, molded seam and O-ring connection. Any bubbles?",
+      "safeguard": "Don't pry on the plastic pipe while it's pressurized.",
+      "next": {"YES": "TERMINAL-FIX_CHARGE_PIPE", "NO": "DV"}
+    },
+    {
+      "id": "DV", "type": "boolean", "title": "Bubbles or hiss at the diverter valve",
+      "condition": "KEY_OFF",
+      "instruction": "Spray the diverter valve on the turbo compressor housing, around its mounting face and body. Any bubbles or hiss?",
+      "safeguard": "Disconnect the battery before you unplug or remove the valve.",
+      "next": {"YES": "TERMINAL-FIX_DV", "NO": "INTERCOOLER"}
+    },
+    {
+      "id": "INTERCOOLER", "type": "boolean", "title": "Bubbles at the intercooler tanks or core",
+      "condition": "KEY_OFF",
+      "instruction": "Spray both plastic end tanks, the seams where the tanks meet the core, and the core face you can reach. Any bubbles?",
+      "safeguard": "Look for an oily film too: old cracks often show as oil residue before they bubble.",
+      "next": {"YES": "TERMINAL-FIX_INTERCOOLER", "NO": "TERMINAL-LEAK_ELSEWHERE"}
+    }
+  ]
+}
