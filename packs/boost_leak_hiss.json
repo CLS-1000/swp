@@ -14,8 +14,8 @@
     "NO_LEAK_FOUND": "The charge system holds pressure with no leak found. Recheck the coupler clamps under load, then look at the exhaust side and the turbo itself.",
     "FIX_COUPLER": "Leak is at an intercooler coupler or clamp. Replace the coupler and clamps, clean the oil off both pipe ends, seat each clamp just behind the pipe bead, then retest.",
     "FIX_CHARGE_PIPE": "Leak is at the charge pipe to the throttle body. Replace the O-ring and clip, or the whole pipe if it's cracked, make sure it seats and locks, then retest.",
-    "FIX_DV": "Leak is at the diverter valve. Replace it with the updated OEM valve or an aftermarket metal-piston valve, tighten its screws evenly and only snug into the aluminum, then retest.",
-    "FIX_INTERCOOLER": "Intercooler tank or core is cracked. Replace the intercooler with new couplers and clamps. Expect to take the front bumper cover off. Retest before closing up.",
+    "FIX_DV": "Leak is at the diverter valve. Replace it with the updated OEM valve or an aftermarket metal-piston valve, tighten its fasteners evenly and only snug, then retest.",
+    "FIX_INTERCOOLER": "Intercooler tank or core is cracked. Replace the intercooler with new couplers and clamps. Many cars need the front bumper cover off for this. Retest before closing up.",
     "LEAK_ELSEWHERE": "There's a leak, but not at the usual four spots. Spray every other joint from the turbo outlet to the intake manifold, including vacuum lines and sensor ports."
   },
   "gates": [
@@ -43,7 +43,7 @@
     {
       "id": "COUPLER", "type": "boolean", "title": "Bubbles at an intercooler coupler or clamp",
       "condition": "KEY_OFF",
-      "instruction": "Turn the wheel full left and fold back the front of the passenger wheel well liner. Spray soapy water on every intercooler coupler and clamp. Any bubbles?",
+      "instruction": "Get access to the intercooler and its couplers, usually by folding back the wheel well liner on the side the hiss comes from. Spray soapy water on every intercooler coupler and clamp. Any bubbles?",
       "safeguard": "Car on jack stands if you're under it, never just the jack.",
       "next": {"YES": "TERMINAL-FIX_COUPLER", "NO": "CHARGEPIPE"}
     },
@@ -57,7 +57,7 @@
     {
       "id": "DV", "type": "boolean", "title": "Bubbles or hiss at the diverter valve",
       "condition": "KEY_OFF",
-      "instruction": "Spray the diverter valve on the turbo compressor housing, around its mounting face and body. Any bubbles or hiss?",
+      "instruction": "Spray the diverter or blow-off valve, around its mounting face and body. Any bubbles or hiss?",
       "safeguard": "Disconnect the battery before you unplug or remove the valve.",
       "next": {"YES": "TERMINAL-FIX_DV", "NO": "INTERCOOLER"}
     },
