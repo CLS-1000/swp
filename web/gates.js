@@ -93,7 +93,7 @@
   Engine.prototype.setSpec = function (s, sp) { if (this.gates[s.current]) s.opSpecs[s.current] = sp; return this.advance(s); };
   Engine.prototype.view = function (s) {
     var k = this.status(s), g = this.gates[s.current], m = TERM.exec(s.current);
-    if (k === "TERMINAL") return {kind: k, text: (this.pack.terminals || {})[m[1]] || m[1]};
+    if (k === "TERMINAL") return {kind: k, text: terminalText(this.pack, m[1])};
     if (k === "INTAKE") return {kind: k, text: "Pick the flow and start."};
     if (k === "NEED_DTCS") return {kind: k, text: "This step cuts power. Record every DTC first, then confirm."};
     if (k === "NEED_ACK") return {kind: k, text: "RISK FLAG: " + g.risk, ack: true};
@@ -103,6 +103,24 @@
     if (g.safeguard) line += "\nSafeguard: " + g.safeguard;
     return {kind: k, gate: g, text: g.instruction + line};
   };
+  function fmtHours(h) {
+    if (!h) return "";
+    if (h[1] <= 1.5) return "about " + Math.round(h[0] * 60) + "–" + Math.round(h[1] * 60) + " minutes";
+    return "about " + h[0] + "–" + h[1] + " hours";
+  }
+  function numbered(list) { return list.map(function (x, i) { return (i + 1) + ". " + x; }); }
+  // mirrors spw/gates/plan.py terminal_full_text
+  function terminalText(pack, code) {
+    var base = (pack.terminals || {})[code] || code, p = (pack.procedures || {})[code];
+    if (!p) return base;
+    var lines = [p.title];
+    if (p.parts && p.parts.length) lines.push("Parts: " + p.parts.join("; "));
+    if (p.tools && p.tools.length) lines.push("Tools: " + p.tools.join("; "));
+    lines = lines.concat(numbered(p.steps));
+    if (p.labor_hours) lines.push("Time: " + fmtHours(p.labor_hours));
+    if (pack.verify && pack.verify.length) lines = lines.concat(["After the fix:"], numbered(pack.verify));
+    return base + "\n\n" + lines.join("\n");
+  }
   function simulate(pack, specs, script) {
     var e = new Engine(pack, specs), s = e.newSession(), out = [];
     script.forEach(function (st) {
@@ -117,6 +135,6 @@
     });
     return out;
   }
-  root.SPWGates = {Engine: Engine, evaluate: evaluate, simulate: simulate, COND: COND};
+  root.SPWGates = {Engine: Engine, evaluate: evaluate, simulate: simulate, terminalText: terminalText, COND: COND};
   if (typeof module !== "undefined") module.exports = root.SPWGates;
 })(typeof window !== "undefined" ? window : globalThis);

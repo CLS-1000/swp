@@ -89,6 +89,13 @@ def main(argv: list[str] | None = None) -> int:
     serve_parser.add_argument("--port", type=int, default=8765)
     serve_parser.add_argument("--offline", action="store_true")
 
+    plan_parser = subparsers.add_parser("plan", help="write a full service plan (diagnosis + fixes) from a gate pack")
+    plan_parser.add_argument("pack", help="pack id, or a symptom description to match")
+    plan_parser.add_argument("--vehicle", default="", help="vehicle line for the plan header")
+    plan_parser.add_argument("--packs", default=str(PACKS_DIR))
+    plan_parser.add_argument("--dist", default=str(DIST_DIR / "plans"))
+    plan_parser.add_argument("--stdout", action="store_true", help="print instead of writing a file")
+
     sop_parser = subparsers.add_parser("sop")
     sop_subparsers = sop_parser.add_subparsers(dest="sop_command", required=True)
     for name in ("plan", "sample", "submit"):
@@ -176,8 +183,26 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.command == "sop":
         return _sop(args)
+    if args.command == "plan":
+        return _plan(args)
     parser.error("unknown command")
     return 2
+
+
+def _plan(args: argparse.Namespace) -> int:
+    from spw.gates.pack import load_packs
+    from spw.gates.plan import plan_markdown, write_plan
+
+    packs = load_packs(args.packs)
+    pack = next((p for p in packs if p.id == args.pack), None) or next((p for p in packs if p.matches_symptom(args.pack)), None)
+    if pack is None:
+        print(f"no pack matches {args.pack!r}; packs: {', '.join(p.id for p in packs)}", file=sys.stderr)
+        return 1
+    if args.stdout:
+        print(plan_markdown(pack, args.vehicle), end="")
+    else:
+        print(write_plan(pack, args.dist, args.vehicle))
+    return 0
 
 
 def _chat(args: argparse.Namespace) -> int:

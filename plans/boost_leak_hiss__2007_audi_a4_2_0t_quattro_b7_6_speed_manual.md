@@ -1,0 +1,202 @@
+# [Service Plan — Hiss under boost (boost leak)]
+
+**Vehicle:** 2007 Audi A4 2.0T quattro (B7), 6-speed manual  
+**Pack:** `boost_leak_hiss`
+
+Work the diagnosis in order. Each step either sends you to a fix or to the next step, so you only repair the part that actually failed.
+
+## [Before You Start]
+
+**Tools:**
+
+- Jack and jack stands, or ramps
+- Wheel chocks
+- Torx and flathead screwdrivers
+- Flashlight
+- Spray bottle of soapy water
+- Boost leak tester (see below)
+
+1. Build a boost leak tester from hardware-store parts: a PVC or rubber cap that fits the turbo inlet (measure the opening first), a tire valve stem pushed through a hole drilled in the cap, and a hose clamp to hold the cap on. A ready-made tester for your engine also works.
+2. Let the engine cool completely before you start.
+3. Chock the wheels that stay on the ground.
+4. Look up the leak-test pressure for your engine in the service manual. Don't guess it.
+
+## [Diagnosis]
+
+### [Step 1 — DTCs captured]
+
+Scan every module and write down all stored and pending codes. Underboost and lean codes back up a leak. Do not clear anything.
+
+**Safeguard:** Do not disconnect the battery or clear codes until every DTC is recorded.
+
+- **Yes** → go to step 2
+- **No** → stop: DTCs not captured yet. Pull and record codes from every module before anything else.
+
+### [Step 2 — Hiss follows boost]
+
+On a test drive, does the hiss come on only when you accelerate, stop the moment you lift off the gas, and stay quiet at idle?
+
+**Safeguard:** Have a helper listen, or listen yourself only where it's safe and legal. Don't do hard pulls on a suspected leak.
+
+- **Yes** → go to step 3
+- **No** → stop: The noise doesn't follow boost, so this is probably not a charge-air leak. Check for an exhaust leak at the downpipe and flex section, a loose wheel well liner, or the PCV system next.
+
+### [Step 3 — Leak found on the pressure test]
+
+Engine cold and off. Take the intake pipe off the turbo inlet, cap the inlet with a leak tester, and pressurize to the test pressure from your manual. Some slow seepage past the turbo and valves is normal. Is there a loud hiss or fast pressure drop?
+
+**Safeguard:** Engine off the whole time. Don't go over the manual's test pressure, and keep your face away from the couplers while pressurized.
+
+- **Yes** → go to step 4
+- **No** → stop: The charge system holds pressure with no leak found. Recheck the coupler clamps under load, then look at the exhaust side and the turbo itself.
+
+### [Step 4 — Bubbles at an intercooler coupler or clamp]
+
+Get access to the intercooler and its couplers, usually by folding back the wheel well liner on the side the hiss comes from. Spray soapy water on every intercooler coupler and clamp. Any bubbles?
+
+**Safeguard:** Car on jack stands if you're under it, never just the jack.
+
+- **Yes** → go to [Fix: Coupler or Clamp]
+- **No** → go to step 5
+
+### [Step 5 — Bubbles at the charge pipe or throttle body joint]
+
+Follow the charge pipe from the intercooler up to the throttle body and spray every joint, molded seam and O-ring connection. Any bubbles?
+
+**Safeguard:** Don't pry on the plastic pipe while it's pressurized.
+
+- **Yes** → go to [Fix: Charge Pipe to the Throttle Body]
+- **No** → go to step 6
+
+### [Step 6 — Bubbles or hiss at the diverter valve]
+
+Spray the diverter or blow-off valve, around its mounting face and body. Any bubbles or hiss?
+
+**Safeguard:** Disconnect the battery before you unplug or remove the valve.
+
+- **Yes** → go to [Fix: Diverter Valve]
+- **No** → go to step 7
+
+### [Step 7 — Bubbles at the intercooler tanks or core]
+
+Spray both plastic end tanks, the seams where the tanks meet the core, and the core face you can reach. Any bubbles?
+
+**Safeguard:** Look for an oily film too: old cracks often show as oil residue before they bubble.
+
+- **Yes** → go to [Fix: Cracked Intercooler]
+- **No** → stop: There's a leak, but not at the usual four spots. Spray every other joint from the turbo outlet to the intake manifold, including vacuum lines and sensor ports.
+
+## [Fixes]
+
+### [Fix: Coupler or Clamp]
+
+Leak is at an intercooler coupler or clamp. Replace the coupler and clamps, clean the oil off both pipe ends, seat each clamp just behind the pipe bead, then retest.
+
+**Parts:**
+
+- Matching intercooler coupler (OEM or silicone)
+- New clamps (T-bolt clamps hold better than stock)
+
+**Tools:**
+
+- Screwdriver or socket for the clamps
+- Brake cleaner and a rag
+
+1. Take a phone photo of how the coupler is turned and where each clamp sits.
+2. Loosen both clamps and work the coupler off. If it's stuck, twist it while pulling.
+3. Wipe the oil off both pipe ends with brake cleaner and a rag. Oil makes couplers slide off under boost.
+4. Check the pipe ends for cracks while they're exposed.
+5. Slide the new coupler on, push it all the way onto each pipe, and set each clamp just behind the raised bead on the pipe.
+6. Tighten firmly without crushing the coupler. Recheck silicone couplers after a few drives.
+7. Re-run the leak test.
+
+**Time:** about 30–60 minutes
+
+### [Fix: Charge Pipe to the Throttle Body]
+
+Leak is at the charge pipe to the throttle body. Replace the O-ring and clip, or the whole pipe if it's cracked, make sure it seats and locks, then retest.
+
+**Parts:**
+
+- New charge pipe, or just its O-ring and retaining clip if those are what's leaking
+
+**Tools:**
+
+- Flathead screwdriver for clips
+- Clean engine oil for the O-ring
+
+1. Remove the engine cover and follow the pipe from the intercooler up to the throttle body.
+2. Unplug any sensor on the pipe and pop off any clips holding it.
+3. Release the clip or clamp at the throttle body end and pull the pipe straight off.
+4. Check the pipe for cracks, especially at molded joints and brackets, and check the O-ring for flat spots or tears.
+5. Replace the O-ring (lightly oiled) or the whole pipe. Push it in until it seats fully and the clip locks.
+6. Re-run the leak test.
+
+**Time:** about 30–90 minutes
+
+### [Fix: Diverter Valve]
+
+Leak is at the diverter valve. Replace it with the updated OEM valve or an aftermarket metal-piston valve, tighten its fasteners evenly and only snug, then retest.
+
+**Parts:**
+
+- New diverter valve: the updated OEM valve or an aftermarket metal-piston valve (check fitment for your engine code)
+- Or a diaphragm rebuild kit for the original valve
+
+**Tools:**
+
+- Torx bits that fit the valve screws
+
+1. Disconnect the battery's negative terminal.
+2. Remove whatever blocks access to the valve, such as the engine cover and intake pieces.
+3. Unplug the valve's electrical connector.
+4. Remove the valve's screws and pull it straight out.
+5. Inspect the diaphragm. If it's torn or stretched, this is your leak.
+6. Clean the mounting face and fit the new valve with its gasket or O-ring seated.
+7. Tighten the screws evenly and only snug. They usually thread into aluminum and strip easily.
+8. Plug the connector back in, reconnect the battery, and re-run the leak test.
+
+**Time:** about 30–60 minutes
+
+### [Fix: Cracked Intercooler]
+
+Intercooler tank or core is cracked. Replace the intercooler with new couplers and clamps. Many cars need the front bumper cover off for this. Retest before closing up.
+
+**Parts:**
+
+- New intercooler (OEM or same-type aftermarket)
+- New couplers and clamps while it's out
+
+**Tools:**
+
+- Socket set
+- Torx bits
+- Trim-clip removal tool
+- Torque wrench for the lug nuts
+
+1. Disconnect the battery's negative terminal.
+2. Raise the car onto jack stands and remove the wheel on the intercooler side.
+3. Remove the wheel well liner and the lower splash shield.
+4. Remove the front bumper cover if your car needs it for access. Look up the bumper-cover removal for your model.
+5. Loosen the couplers on both intercooler ends and pull them off.
+6. Remove the intercooler's mounting bolts and brackets, then work it out. Watch for sensor lines and brackets nearby.
+7. Move any brackets or rubber mounts over to the new intercooler.
+8. Install it with new couplers and clamps on clean, oil-free pipe ends.
+9. Re-run the leak test before closing everything up.
+10. Reinstall the bumper cover, splash shield, liner and wheel. Torque the lug nuts to spec in a star pattern.
+
+**Time:** about 2–4 hours
+
+## [Other Outcomes]
+
+- DTCs not captured yet. Pull and record codes from every module before anything else.
+- The noise doesn't follow boost, so this is probably not a charge-air leak. Check for an exhaust leak at the downpipe and flex section, a loose wheel well liner, or the PCV system next.
+- The charge system holds pressure with no leak found. Recheck the coupler clamps under load, then look at the exhaust side and the turbo itself.
+- There's a leak, but not at the usual four spots. Spray every other joint from the turbo outlet to the intake manifold, including vacuum lines and sensor ports.
+
+## [After Any Fix]
+
+1. Clear the codes with a scanner or VCDS.
+2. Test drive and listen. The hiss should be gone.
+3. If you can log data, do a pull in a middle gear and check that actual boost tracks requested boost.
+4. Recheck the clamps after your next few drives.

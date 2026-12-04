@@ -8,6 +8,7 @@ from pathlib import Path
 
 from spw import KB_PATH
 from spw.gates.pack import TERMINAL_RE, Pack
+from spw.gates.plan import terminal_full_text
 from spw.specs import Resolution, SpecValue, Vehicle, resolve
 
 COND_LABEL = {
@@ -241,7 +242,7 @@ class Engine:
         if m:
             code = m.group(1)
             return Status("TERMINAL", commit_token("TERMINAL", code), "Flow complete.", terminal=code,
-                          text=self.pack.terminal_text(code))
+                          text=terminal_full_text(self.pack, code))
         g = self.gates[s.current]
         halt = commit_token("HALT")
         blocked = self._blocked(s, g)
