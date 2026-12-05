@@ -75,15 +75,22 @@ def test_terminal_without_procedure_is_unchanged():
     assert procedure_text(pack, "NOT_BOOST") == ""
 
 
+def rendered_pack_file(tmp_path: Path) -> Path:
+    """The pack as the web build embeds it: facts already rendered."""
+    path = tmp_path / "pack.json"
+    path.write_text(json.dumps(load_pack(PACK_PATH).data))
+    return path
+
+
 @pytest.mark.skipif(shutil.which("node") is None, reason="node not installed")
-def test_js_terminal_text_matches_python():
+def test_js_terminal_text_matches_python(tmp_path):
     pack = load_pack(PACK_PATH)
     script = (
         "const G=require(process.argv[1]);const p=require(process.argv[2]);"
         "process.stdout.write(JSON.stringify(Object.keys(p.terminals).map(c=>G.terminalText(p,c))));"
     )
     out = subprocess.run(
-        ["node", "-e", script, str(REPO / "web" / "gates.js"), str(PACK_PATH)],
+        ["node", "-e", script, str(REPO / "web" / "gates.js"), str(rendered_pack_file(tmp_path))],
         capture_output=True, text=True, check=True,
     ).stdout
     assert json.loads(out) == [terminal_full_text(pack, c) for c in pack.data["terminals"]]
@@ -157,10 +164,52 @@ def test_chat_shows_prep_when_flow_starts():
 
 
 @pytest.mark.skipif(shutil.which("node") is None, reason="node not installed")
-def test_js_prep_text_matches_python():
+def test_js_prep_text_matches_python(tmp_path):
     from spw.gates.plan import prep_text
 
     script = "const G=require(process.argv[1]);process.stdout.write(JSON.stringify(G.prepText(require(process.argv[2]))));"
-    out = subprocess.run(["node", "-e", script, str(REPO / "web" / "gates.js"), str(PACK_PATH)],
+    out = subprocess.run(["node", "-e", script, str(REPO / "web" / "gates.js"), str(rendered_pack_file(tmp_path))],
                          capture_output=True, text=True, check=True).stdout
     assert json.loads(out) == prep_text(load_pack(PACK_PATH))
+
+
+# --- cited facts: the one way a number gets into pack prose ---------------------------------
+
+def test_cited_fact_renders_with_its_source():
+    pack = load_pack(PACK_PATH)
+    instr = pack.gates["LEAKTEST"]["instruction"]
+    assert "{fact:" not in instr
+    assert "at least 5 psi, and never more than the boost your turbo makes [The Drive, boost leak test guide]" in instr
+    dv = procedure_text(pack, "FIX_DV")
+    assert "7 Nm [DAP, 2.0T diverter valve DIY; 2.0T FSI/TSI with the factory K03 turbo]" in dv
+    assert "06H145710D [ECS Tuning" in dv
+
+
+@pytest.mark.parametrize(
+    ("mutate", "needle"),
+    [
+        (lambda d: d["gates"][0].update(instruction="Hold for 5 seconds."), "digits in instruction"),
+        (lambda d: d["gates"][0].update(instruction="Hold for {fact:nope}."), "unknown fact {fact:nope}"),
+        (lambda d: d["facts"]["dv_torque"].pop("url"), "needs a source url"),
+        (lambda d: d["facts"]["dv_torque"].update(cite=""), "missing cite"),
+        (lambda d: d["facts"].update(spare={"text": "1", "cite": "x", "url": "https://x.y"}), "fact spare: never used"),
+        (lambda d: d["facts"]["dv_torque"].update(url="file:///etc/passwd"), "needs a source url"),
+    ],
+)
+def test_fact_integrity(mutate, needle):
+    data = copy.deepcopy(raw())
+    mutate(data)
+    assert any(needle in p for p in check_pack(data)), check_pack(data)
+
+
+def test_uncited_numbers_still_rejected_everywhere():
+    data = copy.deepcopy(raw())
+    data["procedures"]["FIX_DV"]["steps"].append("Torque to 7 Nm.")
+    assert any("digits in text" in p for p in check_pack(data))
+
+
+def test_plan_lists_sources():
+    md = plan_markdown(load_pack(PACK_PATH))
+    assert "## [Sources]" in md
+    assert "https://www.thedrive.com/guides-and-gear/how-to-perform-a-boost-leak-test" in md
+    assert md.count("**DAP, 2.0T diverter valve DIY**") == 1

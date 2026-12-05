@@ -19,7 +19,7 @@ Start at step one and follow the arrow under each step to the next one. Every st
 1. Build a boost leak tester from hardware-store parts: a PVC or rubber cap that fits the turbo inlet (measure the opening first), a tire valve stem pushed through a hole drilled in the cap, and a hose clamp to hold the cap on. A ready-made tester for your engine also works.
 2. Let the engine cool completely before you start.
 3. Chock the wheels that stay on the ground.
-4. Look up the leak-test pressure for your engine in the service manual. Don't guess it.
+4. Plan the leak-test pressure: at least 5 psi, and never more than the boost your turbo makes [The Drive, boost leak test guide]. If your service manual gives a different value, use the manual's.
 
 ## [Diagnosis]
 
@@ -43,9 +43,9 @@ On a test drive, does the hiss come on only when you accelerate, stop the moment
 
 ### [Step 3 — Leak found on the pressure test]
 
-Engine cold and off. Take the intake pipe off the turbo inlet, cap the inlet with a leak tester, and pressurize to the test pressure from your manual. Some slow seepage past the turbo and valves is normal. Is there a loud hiss or fast pressure drop?
+Engine cold and off. Take the intake pipe off the turbo inlet, cap the inlet with a leak tester, and pressurize to at least 5 psi, and never more than the boost your turbo makes [The Drive, boost leak test guide]. With the air source disconnected, a slow drop of about 1 psi per second [The Drive, boost leak test guide] is normal. Is there a loud hiss or a faster drop?
 
-**Safeguard:** Engine off the whole time. Don't go over the manual's test pressure, and keep your face away from the couplers while pressurized.
+**Safeguard:** Engine off the whole time. Never go above the boost your turbo makes, and keep your face away from the couplers while pressurized.
 
 - **Yes** → go to step 4
 - **No** → stop: The charge system holds pressure with no leak found. Recheck the coupler clamps under load, then look at the exhaust side and the turbo itself.
@@ -142,21 +142,21 @@ Leak is at the diverter valve. Replace it with the updated OEM valve or an after
 
 **Parts:**
 
-- New diverter valve: the updated OEM valve or an aftermarket metal-piston valve (check fitment for your engine code)
+- New diverter valve: the updated OEM piston valve (06H145710D [ECS Tuning, B7 A4 2.0T diverter valves; listed for the B7 A4 2.0T; check fitment for other cars]) or an aftermarket metal-piston valve
 - Or a diaphragm rebuild kit for the original valve
 
 **Tools:**
 
-- Torx bits that fit the valve screws
+- 5 mm Allen key, long reach or with a short extension [DAP, 2.0T diverter valve DIY; 2.0T FSI/TSI with the factory K03 turbo]
 
 1. Release the leak-tester pressure and disconnect the air supply before you loosen or remove anything.
 2. Disconnect the battery's negative terminal.
 3. Remove whatever blocks access to the valve, such as the engine cover and intake pieces.
 4. Unplug the valve's electrical connector.
-5. Remove the valve's screws and pull it straight out.
+5. Remove the valve's mounting bolts (three bolts [DAP, 2.0T diverter valve DIY; 2.0T FSI/TSI with the factory K03 turbo]) and pull it straight out.
 6. Inspect the diaphragm. If it's torn or stretched, this is your leak.
 7. Clean the mounting face and fit the new valve with its gasket or O-ring seated.
-8. Tighten the screws evenly and only snug. They usually thread into aluminum and strip easily.
+8. Tighten the bolts evenly to 7 Nm [DAP, 2.0T diverter valve DIY; 2.0T FSI/TSI with the factory K03 turbo]. They thread into the turbo housing and strip easily if overtightened.
 9. Plug the connector back in, reconnect the battery, and re-run the leak test.
 
 **Time:** about 30–60 minutes
@@ -207,3 +207,11 @@ Intercooler tank or core is cracked. Replace the intercooler with new couplers a
 4. Test drive and listen. The hiss should be gone.
 5. If you can log data, do a pull in a middle gear and check that actual boost tracks requested boost.
 6. Recheck the clamps after your next few drives.
+
+## [Sources]
+
+Every number in the steps comes from one of these sources. Repair times are rough DIY estimates, not cited. Check each number against your own vehicle before relying on it.
+
+- **The Drive, boost leak test guide**: https://www.thedrive.com/guides-and-gear/how-to-perform-a-boost-leak-test
+- **ECS Tuning, B7 A4 2.0T diverter valves**: https://www.ecstuning.com/Audi-B7_A4-FWD-2.0T/Engine/Turbocharger/Diverter_Valve/
+- **DAP, 2.0T diverter valve DIY**: https://shopdap.com/blog/post/how-to-check-install-20t-tsi-dv-diverter-valve.html
