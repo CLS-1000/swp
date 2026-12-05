@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import re
+from urllib.parse import urlparse
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -171,25 +172,42 @@ def _prose(text: str) -> str:
     return FACT_RE.sub("", text)
 
 
+def _strs(value: Any) -> list[str]:
+    """The strings in a field that should be a list of strings; anything malformed yields nothing (check_pack reports it)."""
+    return [i for i in value if isinstance(i, str)] if isinstance(value, list) else []
+
+
 def _pack_strings(data: dict[str, Any]) -> list[str]:
     """Every prose string in a pack that may hold a {fact:key} placeholder."""
-    out: list[str] = []
-    for g in data.get("gates") or []:
+    out: list[str] = [data["title"]] if isinstance(data.get("title"), str) else []
+    for g in _list(data.get("gates")):
         if isinstance(g, dict):
             out += [g[f] for f in (*TEXT_FIELDS, "title") if isinstance(g.get(f), str)]
-    out += [t for t in (data.get("terminals") or {}).values() if isinstance(t, str)]
+    terminals = data.get("terminals")
+    out += [t for t in terminals.values() if isinstance(t, str)] if isinstance(terminals, dict) else []
     prep = data.get("prep") if isinstance(data.get("prep"), dict) else {}
     out += [prep["title"]] if isinstance(prep.get("title"), str) else []
     for key in ("tools", "steps"):
-        out += [i for i in prep.get(key) or [] if isinstance(i, str)]
+        out += _strs(prep.get(key))
     procs = data.get("procedures") if isinstance(data.get("procedures"), dict) else {}
     for proc in procs.values():
         if isinstance(proc, dict):
             out += [proc["title"]] if isinstance(proc.get("title"), str) else []
             for key in ("parts", "tools", "steps"):
-                out += [i for i in proc.get(key) or [] if isinstance(i, str)]
-    out += [i for i in data.get("verify") or [] if isinstance(i, str)]
+                out += _strs(proc.get(key))
+    out += _strs(data.get("verify"))
     return out
+
+
+def _list(value: Any) -> list[Any]:
+    return value if isinstance(value, list) else []
+
+
+def _source_url_ok(url: Any) -> bool:
+    if not isinstance(url, str):
+        return False
+    parts = urlparse(url)
+    return parts.scheme in ("http", "https") and bool(parts.hostname)
 
 
 def _check_facts(data: dict[str, Any]) -> list[str]:
@@ -208,7 +226,7 @@ def _check_facts(data: dict[str, Any]) -> list[str]:
         for field in ("text", "cite"):
             if not isinstance(fact.get(field), str) or not fact[field].strip():
                 problems.append(f"{where}: missing {field}")
-        if not isinstance(fact.get("url"), str) or not fact["url"].startswith(("https://", "http://")):
+        if not _source_url_ok(fact.get("url")):
             problems.append(f"{where}: needs a source url")
         if "applies_to" in fact and (not isinstance(fact["applies_to"], str) or not fact["applies_to"].strip()):
             problems.append(f"{where}: applies_to must be a non-empty string")

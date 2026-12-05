@@ -43,16 +43,16 @@ On a test drive, does the hiss come on only when you accelerate, stop the moment
 
 ### [Step 3 — Leak found on the pressure test]
 
-Engine cold and off. Take the intake pipe off the turbo inlet, cap the inlet with a leak tester, and pressurize to at least 5 psi, and never more than the boost your turbo makes [The Drive, boost leak test guide]. With the air source disconnected, a slow drop of about 1 psi per second [The Drive, boost leak test guide] is normal. Is there a loud hiss or a faster drop?
+Engine cold and off. Take the intake pipe off the turbo inlet, cap the inlet with a leak tester, and pressurize to the test pressure you picked in preparation: at least 5 psi, and never more than the boost your turbo makes [The Drive, boost leak test guide], unless your service manual says otherwise. Then disconnect the air source and watch the gauge: a slow drop of about 1 psi per second [The Drive, boost leak test guide] is normal. Is there a loud hiss or a faster drop?
 
-**Safeguard:** Engine off the whole time. Never go above the boost your turbo makes, and keep your face away from the couplers while pressurized.
+**Safeguard:** Engine off the whole time. Never go above your service manual's test pressure or the boost your turbo makes, whichever is lower, and keep your face away from the couplers while pressurized.
 
 - **Yes** → go to step 4
 - **No** → stop: The charge system holds pressure with no leak found. Recheck the coupler clamps under load, then look at the exhaust side and the turbo itself.
 
 ### [Step 4 — Bubbles at an intercooler coupler or clamp]
 
-Get access to the intercooler and its couplers, usually by folding back the wheel well liner on the side the hiss comes from. Spray soapy water on every intercooler coupler and clamp. Any bubbles?
+Reconnect the air source and hold the system at your test pressure for every bubble check, since it bleeds down within seconds once disconnected. Get access to the intercooler and its couplers, usually by folding back the wheel well liner on the side the hiss comes from. Spray soapy water on every intercooler coupler and clamp. Any bubbles?
 
 **Safeguard:** Car on jack stands if you're under it, never just the jack.
 
@@ -61,7 +61,7 @@ Get access to the intercooler and its couplers, usually by folding back the whee
 
 ### [Step 5 — Bubbles at the charge pipe or throttle body joint]
 
-Follow the charge pipe from the intercooler up to the throttle body and spray every joint, molded seam and O-ring connection. Any bubbles?
+With the system still held at test pressure, follow the charge pipe from the intercooler up to the throttle body and spray every joint, molded seam and O-ring connection. Any bubbles?
 
 **Safeguard:** Don't pry on the plastic pipe while it's pressurized.
 
@@ -70,7 +70,7 @@ Follow the charge pipe from the intercooler up to the throttle body and spray ev
 
 ### [Step 6 — Bubbles or hiss at the diverter valve]
 
-Spray the diverter or blow-off valve, around its mounting face and body. Any bubbles or hiss?
+With the system still held at test pressure, spray the diverter or blow-off valve, around its mounting face and body. Any bubbles or hiss?
 
 **Safeguard:** Disconnect the battery before you unplug or remove the valve.
 
@@ -79,7 +79,7 @@ Spray the diverter or blow-off valve, around its mounting face and body. Any bub
 
 ### [Step 7 — Bubbles at the intercooler tanks or core]
 
-Spray both plastic end tanks, the seams where the tanks meet the core, and the core face you can reach. Any bubbles?
+With the system still held at test pressure, spray both plastic end tanks, the seams where the tanks meet the core, and the core face you can reach. Any bubbles?
 
 **Safeguard:** Look for an oily film too: old cracks often show as oil residue before they bubble.
 

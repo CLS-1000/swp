@@ -194,6 +194,9 @@ def test_cited_fact_renders_with_its_source():
         (lambda d: d["facts"]["dv_torque"].update(cite=""), "missing cite"),
         (lambda d: d["facts"].update(spare={"text": "1", "cite": "x", "url": "https://x.y"}), "fact spare: never used"),
         (lambda d: d["facts"]["dv_torque"].update(url="file:///etc/passwd"), "needs a source url"),
+        (lambda d: d["facts"]["dv_torque"].update(url="https://"), "needs a source url"),
+        (lambda d: d["facts"]["dv_torque"].update(url="http:///missing-host"), "needs a source url"),
+        (lambda d: d.update(title="Pressure {fact:nope}"), "unknown fact {fact:nope}"),
     ],
 )
 def test_fact_integrity(mutate, needle):
@@ -213,3 +216,28 @@ def test_plan_lists_sources():
     assert "## [Sources]" in md
     assert "https://www.thedrive.com/guides-and-gear/how-to-perform-a-boost-leak-test" in md
     assert md.count("**DAP, 2.0T diverter valve DIY**") == 1
+
+
+@pytest.mark.parametrize("field", ["tools", "steps"])
+def test_malformed_lists_report_instead_of_crashing(field):
+    data = copy.deepcopy(raw())
+    data["prep"][field] = 7
+    data["procedures"]["FIX_DV"]["parts"] = 7
+    data["verify"] = 7
+    problems = check_pack(data)
+    assert any("list of non-empty strings" in p for p in problems), problems
+
+
+def test_fact_used_only_in_pack_title_counts_as_used():
+    data = copy.deepcopy(raw())
+    data["title"] = "Hiss under boost, test to {fact:leak_test_pressure}"
+    assert not any("leak_test_pressure: never used" in p for p in check_pack(data))
+
+
+def test_bubble_checks_hold_test_pressure_and_respect_manual():
+    pack = load_pack(PACK_PATH)
+    assert pack.gates["COUPLER"]["instruction"].startswith("Reconnect the air source and hold the system at your test pressure")
+    for gid in ("CHARGEPIPE", "DV", "INTERCOOLER"):
+        assert pack.gates[gid]["instruction"].startswith("With the system still held at test pressure")
+    assert "unless your service manual says otherwise" in pack.gates["LEAKTEST"]["instruction"]
+    assert "service manual's test pressure" in pack.gates["LEAKTEST"]["safeguard"]
