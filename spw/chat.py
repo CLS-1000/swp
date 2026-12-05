@@ -37,6 +37,7 @@ from spw.gates.engine import (
     spec_text,
 )
 from spw.gates.pack import Pack
+from spw.gates.plan import prep_text
 from spw.ingest.store import Chunk, retrieve
 from spw.llm import LLM, LLMError
 from spw.specs import SpecValue, Vehicle
@@ -163,6 +164,9 @@ class ChatSession:
         self.engine.complete_intake(self.state)
         self.state.ledger.clear()
         prefix.append(f"Got it: {pack.data['title'].lower()}." + (f" Vehicle: {self.vehicle.label()}." if self.vehicle.known else ""))
+        prep = prep_text(pack)
+        if prep:
+            prefix.append(prep)
 
     # ---- turn handling ---------------------------------------------------------------------
     def _handle(self, text: str, events: list[Event], prefix: list[str], first: bool = False) -> str:

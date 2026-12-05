@@ -103,6 +103,8 @@ function btn(label,fn){const b=document.createElement("button");b.className="btn
 function num(ph){const i=document.createElement("input");i.type="number";i.step="any";i.placeholder=ph;i.style.cssText="padding:8px;border-radius:8px;border:1px solid #3a404b;background:#0f1115;color:inherit;margin-right:8px";return i;}
 function render(){
   const v=eng.view(s);view.innerHTML="";
+  const prep=SPWGates.prepText(eng.pack);
+  if(prep&&v.kind!=="TERMINAL"){const pp=document.createElement("div");pp.className="banner";pp.innerHTML=esc(prep).replace(/\n/g,"<br>");view.appendChild(pp);}
   const p=document.createElement("div");p.className=v.kind==="NEED_ACK"?"banner":"plate";p.innerHTML=esc(v.text).replace(/\n/g,"<br>");view.appendChild(p);
   const g=v.gate||eng.gates[s.current],row=document.createElement("div");row.className="actions";
   if(v.kind==="NEED_ACK")row.appendChild(btn("ack",()=>{note(eng.ack(s));render();}));

@@ -52,6 +52,17 @@ class Pack:
     def terminal_text(self, code: str) -> str:
         return self.data.get("terminals", {}).get(code, "")
 
+    def procedure(self, code: str) -> dict[str, Any] | None:
+        return self.data.get("procedures", {}).get(code)
+
+    @property
+    def prep(self) -> dict[str, Any] | None:
+        return self.data.get("prep")
+
+    @property
+    def verify(self) -> list[str]:
+        return list(self.data.get("verify") or [])
+
     def matches_symptom(self, text: str) -> bool:
         return any(re.search(p, text, re.IGNORECASE) for p in self.data.get("symptoms", []))
 
@@ -129,6 +140,7 @@ def check_pack(data: dict[str, Any]) -> list[str]:
     for code, text in terminals.items():
         if re.search(r"\d", text):
             problems.append(f"terminal {code}: digits in text")
+    problems += _check_service_plan(data, terminals)
     if not problems:
         seen: set[str] = set()
         stack = [data["start"]]
@@ -142,6 +154,58 @@ def check_pack(data: dict[str, Any]) -> list[str]:
         for gid in ids:
             if gid not in seen:
                 problems.append(f"{gid}: unreachable from start")
+    return problems
+
+
+def _check_text_list(where: str, items: Any, required: bool = False) -> list[str]:
+    if items is None:
+        return [f"{where}: missing"] if required else []
+    if not isinstance(items, list) or not all(isinstance(i, str) and i.strip() for i in items):
+        return [f"{where}: must be a list of non-empty strings"]
+    if required and not items:
+        return [f"{where}: needs at least one entry"]
+    return [f"{where}: digits in text (numbers must come from specs, not pack prose)" for i in items if re.search(r"\d", i)][:1]
+
+
+def _check_service_plan(data: dict[str, Any], terminals: dict[str, str]) -> list[str]:
+    """Optional service-plan fields: prep (before the flow), procedures (per terminal), verify (after any fix)."""
+    problems: list[str] = []
+    prep = data.get("prep")
+    if prep is not None:
+        if not isinstance(prep, dict):
+            problems.append("prep: must be an object")
+        else:
+            if "title" in prep and (not isinstance(prep["title"], str) or not prep["title"].strip()):
+                problems.append("prep.title: must be a non-empty string")
+            elif re.search(r"\d", str(prep.get("title", ""))):
+                problems.append("prep.title: digits in title")
+            problems += _check_text_list("prep.tools", prep.get("tools"))
+            problems += _check_text_list("prep.steps", prep.get("steps"), required=True)
+    procedures = data.get("procedures", {})
+    if not isinstance(procedures, dict):
+        return problems + ["procedures: must be an object keyed by terminal code"]
+    for code, proc in procedures.items():
+        where = f"procedure {code}"
+        if code not in terminals:
+            problems.append(f"{where}: no such terminal")
+        if not isinstance(proc, dict):
+            problems.append(f"{where}: must be an object")
+            continue
+        title = proc.get("title", "")
+        if not isinstance(title, str) or not title.strip():
+            problems.append(f"{where}: missing title")
+        elif re.search(r"\d", title):
+            problems.append(f"{where}: digits in title")
+        problems += _check_text_list(f"{where}.parts", proc.get("parts"))
+        problems += _check_text_list(f"{where}.tools", proc.get("tools"))
+        problems += _check_text_list(f"{where}.steps", proc.get("steps"), required=True)
+        hours = proc.get("labor_hours")
+        if hours is not None:
+            ok = (isinstance(hours, list) and len(hours) == 2 and all(isinstance(h, (int, float)) for h in hours)
+                  and 0 < hours[0] <= hours[1])
+            if not ok:
+                problems.append(f"{where}: labor_hours must be [min, max] with 0 < min <= max")
+    problems += _check_text_list("verify", data.get("verify"))
     return problems
 
 
