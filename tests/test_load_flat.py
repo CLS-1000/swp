@@ -26,3 +26,10 @@ def test_reload_does_not_duplicate(tmp_path: Path) -> None:
     second = load_flat_csv(db_path=db_path)
     assert first["unique_vehicles"] == second["unique_vehicles"]
     assert first["memberships"] == second["memberships"]
+
+
+def test_flat_load_passes_validate(tmp_path: Path) -> None:
+    from spw.validate import validate_database
+
+    db_path = build_db(tmp_path)
+    assert validate_database(db_path)["duplicate_tuples"] == 0

@@ -170,14 +170,16 @@ def load_flat_csv(csv_path: str | Path = FLAT_CSV_PATH, db_path: str | Path = DE
                 _year(row.get(col, "")) if col in ("year_start", "year_end") else (row.get(col) or "").strip()
                 for col in VEHICLE_COLUMNS
             )
-            vehicle_id = vehicle_ids.get(values)
+            # Same identity key spw validate uses; first row's other fields win.
+            key = (values[0].casefold(), values[1].casefold(), values[2].casefold(), values[6], values[7])
+            vehicle_id = vehicle_ids.get(key)
             if vehicle_id is None:
                 cursor = conn.execute(
                     f"INSERT INTO vehicles({', '.join(VEHICLE_COLUMNS)}, source) VALUES ({', '.join('?' for _ in VEHICLE_COLUMNS)}, ?)",
                     values + (FLAT_SOURCE,),
                 )
                 vehicle_id = int(cursor.lastrowid)
-                vehicle_ids[values] = vehicle_id
+                vehicle_ids[key] = vehicle_id
             if cluster_id not in clusters:
                 conn.execute(
                     "INSERT OR IGNORE INTO clusters(cluster_id, type, label, source) VALUES (?, ?, ?, ?)",
