@@ -9,7 +9,7 @@ from spw import DEFAULT_DB_PATH, DIAG_DB_PATH, DIST_DIR, KB_PATH, PACKS_DIR
 from spw.decode import DecodeError, decode_vin
 from spw.export import write_exports
 from spw.lookup import donor_pool, format_donor_pool, parse_lookup_query
-from spw.parse import apply_curated_sql, parse_pdf
+from spw.parse import FLAT_CSV_PATH, apply_curated_sql, load_flat_csv, parse_pdf
 from spw.sop import (
     DEFAULT_EFFORT,
     DEFAULT_MODEL,
@@ -38,6 +38,10 @@ def main(argv: list[str] | None = None) -> int:
     parse_parser = subparsers.add_parser("parse")
     parse_parser.add_argument("source")
     parse_parser.add_argument("--db")
+
+    load_parser = subparsers.add_parser("load", help="load vehicles_flat.csv into the lookup DB")
+    load_parser.add_argument("source", nargs="?", default=str(FLAT_CSV_PATH))
+    load_parser.add_argument("--db")
 
     curated_parser = subparsers.add_parser("curated")
     curated_parser.add_argument("--db")
@@ -114,6 +118,9 @@ def main(argv: list[str] | None = None) -> int:
         if not report["source_available"]:
             print(f"warning: {args.source} is not present; using bundled local seed dataset", file=sys.stderr)
         print(json.dumps(report, indent=2))
+        return 0
+    if args.command == "load":
+        print(json.dumps(load_flat_csv(args.source, _db_path(args.db)), indent=2))
         return 0
     if args.command == "curated":
         apply_curated_sql(_db_path(args.db))
