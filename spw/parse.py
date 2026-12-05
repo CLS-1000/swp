@@ -1,10 +1,11 @@
 from __future__ import annotations
 
+import csv
 import sqlite3
 from pathlib import Path
 from typing import Any
 
-from spw import CURATED_SQL_PATH, DEFAULT_DB_PATH
+from spw import CURATED_SQL_PATH, DEFAULT_DB_PATH, REPO_ROOT
 from spw.data import PARSE_STATS, iter_edc_rows
 
 SCHEMA_SQL = """
@@ -68,6 +69,15 @@ def _remove_edc_rows(conn: sqlite3.Connection) -> None:
     conn.execute("DELETE FROM clusters WHERE source = 'EDC-1057'")
 
 
+def _remove_flat_rows(conn: sqlite3.Connection) -> None:
+    conn.execute(
+        "DELETE FROM membership WHERE vehicle_id IN (SELECT id FROM vehicles WHERE source = 'flat') "
+        "OR cluster_id IN (SELECT cluster_id FROM clusters WHERE source = 'flat')"
+    )
+    conn.execute("DELETE FROM vehicles WHERE source = 'flat'")
+    conn.execute("DELETE FROM clusters WHERE source = 'flat'")
+
+
 def parse_pdf(source_path: str | Path, db_path: str | Path = DEFAULT_DB_PATH) -> dict[str, Any]:
     source = Path(source_path)
     db_file = Path(db_path)
@@ -77,6 +87,7 @@ def parse_pdf(source_path: str | Path, db_path: str | Path = DEFAULT_DB_PATH) ->
     with sqlite3.connect(db_file) as conn:
         ensure_schema(conn)
         _remove_edc_rows(conn)
+        _remove_flat_rows(conn)
         inserted_clusters: set[str] = set()
         for row in rows:
             if row.cluster_id not in inserted_clusters:
@@ -120,6 +131,83 @@ def parse_pdf(source_path: str | Path, db_path: str | Path = DEFAULT_DB_PATH) ->
         "skipped_ratio": skipped_rows / raw_rows if raw_rows else 0.0,
         "unique_vehicles": inserted_vehicle_count,
         "structural_clusters": len(inserted_clusters),
+    }
+
+
+FLAT_CSV_PATH = REPO_ROOT / "vehicles_flat.csv"
+FLAT_SOURCE = "flat"
+VEHICLE_COLUMNS = ("make", "model", "styles", "wheelbase", "construction", "drive", "year_start", "year_end", "alt_models", "remarks")
+REQUIRED_CSV_COLUMNS = VEHICLE_COLUMNS + ("cluster_id", "scope", "confidence", "note")
+CLUSTER_TYPES = {"structural": "structural", "engine-loop": "engine_family", "engine-loop-partial": "engine_family", "platform": "platform"}
+
+
+def _year(value: str) -> int | None:
+    value = (value or "").strip()
+    return int(value) if value.isdigit() else None
+
+
+def load_flat_csv(csv_path: str | Path = FLAT_CSV_PATH, db_path: str | Path = DEFAULT_DB_PATH) -> dict[str, Any]:
+    """Load the built vehicles_flat.csv export into the lookup DB.
+
+    Replaces the seed EDC rows and any earlier flat load. Rows marked
+    confidence=curated are left to curated.sql so they are not doubled.
+    """
+    csv_file = Path(csv_path)
+    db_file = Path(db_path)
+    db_file.parent.mkdir(parents=True, exist_ok=True)
+    with csv_file.open(newline="", encoding="utf-8") as handle:
+        reader = csv.DictReader(handle)
+        missing = [col for col in REQUIRED_CSV_COLUMNS if col not in (reader.fieldnames or [])]
+        if missing:
+            raise ValueError(f"{csv_file} is missing required columns: {', '.join(missing)}")
+        rows = list(reader)
+    skipped = 0
+    vehicle_ids: dict[tuple, int] = {}
+    clusters: set[str] = set()
+    memberships = 0
+    with sqlite3.connect(db_file) as conn:
+        ensure_schema(conn)
+        _remove_edc_rows(conn)
+        _remove_flat_rows(conn)
+        for row in rows:
+            scope = (row.get("scope") or "").strip()
+            cluster_id = (row.get("cluster_id") or "").strip()
+            if row.get("confidence") == "curated" or not scope or not cluster_id or scope not in CLUSTER_TYPES:
+                skipped += 1
+                continue
+            values = tuple(
+                _year(row.get(col, "")) if col in ("year_start", "year_end") else (row.get(col) or "").strip()
+                for col in VEHICLE_COLUMNS
+            )
+            # Same identity key spw validate uses; first row's other fields win.
+            key = (values[0].casefold(), values[1].casefold(), values[2].casefold(), values[6], values[7])
+            vehicle_id = vehicle_ids.get(key)
+            if vehicle_id is None:
+                cursor = conn.execute(
+                    f"INSERT INTO vehicles({', '.join(VEHICLE_COLUMNS)}, source) VALUES ({', '.join('?' for _ in VEHICLE_COLUMNS)}, ?)",
+                    values + (FLAT_SOURCE,),
+                )
+                vehicle_id = int(cursor.lastrowid)
+                vehicle_ids[key] = vehicle_id
+            if cluster_id not in clusters:
+                conn.execute(
+                    "INSERT OR IGNORE INTO clusters(cluster_id, type, label, source) VALUES (?, ?, ?, ?)",
+                    (cluster_id, CLUSTER_TYPES[scope], (row.get("note") or cluster_id).strip(), FLAT_SOURCE),
+                )
+                clusters.add(cluster_id)
+            cursor = conn.execute(
+                "INSERT OR IGNORE INTO membership(vehicle_id, cluster_id, scope, confidence, note) VALUES (?, ?, ?, ?, ?)",
+                (vehicle_id, cluster_id, scope, (row.get("confidence") or "").strip(), (row.get("note") or "").strip()),
+            )
+            memberships += cursor.rowcount
+        conn.commit()
+    return {
+        "source_path": str(csv_file),
+        "csv_rows": len(rows),
+        "skipped_rows": skipped,
+        "unique_vehicles": len(vehicle_ids),
+        "clusters": len(clusters),
+        "memberships": memberships,
     }
 
 
