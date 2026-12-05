@@ -69,6 +69,15 @@ def _remove_edc_rows(conn: sqlite3.Connection) -> None:
     conn.execute("DELETE FROM clusters WHERE source = 'EDC-1057'")
 
 
+def _remove_flat_rows(conn: sqlite3.Connection) -> None:
+    conn.execute(
+        "DELETE FROM membership WHERE vehicle_id IN (SELECT id FROM vehicles WHERE source = 'flat') "
+        "OR cluster_id IN (SELECT cluster_id FROM clusters WHERE source = 'flat')"
+    )
+    conn.execute("DELETE FROM vehicles WHERE source = 'flat'")
+    conn.execute("DELETE FROM clusters WHERE source = 'flat'")
+
+
 def parse_pdf(source_path: str | Path, db_path: str | Path = DEFAULT_DB_PATH) -> dict[str, Any]:
     source = Path(source_path)
     db_file = Path(db_path)
@@ -78,6 +87,7 @@ def parse_pdf(source_path: str | Path, db_path: str | Path = DEFAULT_DB_PATH) ->
     with sqlite3.connect(db_file) as conn:
         ensure_schema(conn)
         _remove_edc_rows(conn)
+        _remove_flat_rows(conn)
         inserted_clusters: set[str] = set()
         for row in rows:
             if row.cluster_id not in inserted_clusters:
@@ -127,6 +137,7 @@ def parse_pdf(source_path: str | Path, db_path: str | Path = DEFAULT_DB_PATH) ->
 FLAT_CSV_PATH = REPO_ROOT / "vehicles_flat.csv"
 FLAT_SOURCE = "flat"
 VEHICLE_COLUMNS = ("make", "model", "styles", "wheelbase", "construction", "drive", "year_start", "year_end", "alt_models", "remarks")
+REQUIRED_CSV_COLUMNS = VEHICLE_COLUMNS + ("cluster_id", "scope", "confidence", "note")
 CLUSTER_TYPES = {"structural": "structural", "engine-loop": "engine_family", "engine-loop-partial": "engine_family", "platform": "platform"}
 
 
@@ -145,7 +156,11 @@ def load_flat_csv(csv_path: str | Path = FLAT_CSV_PATH, db_path: str | Path = DE
     db_file = Path(db_path)
     db_file.parent.mkdir(parents=True, exist_ok=True)
     with csv_file.open(newline="", encoding="utf-8") as handle:
-        rows = list(csv.DictReader(handle))
+        reader = csv.DictReader(handle)
+        missing = [col for col in REQUIRED_CSV_COLUMNS if col not in (reader.fieldnames or [])]
+        if missing:
+            raise ValueError(f"{csv_file} is missing required columns: {', '.join(missing)}")
+        rows = list(reader)
     skipped = 0
     vehicle_ids: dict[tuple, int] = {}
     clusters: set[str] = set()
@@ -153,13 +168,7 @@ def load_flat_csv(csv_path: str | Path = FLAT_CSV_PATH, db_path: str | Path = DE
     with sqlite3.connect(db_file) as conn:
         ensure_schema(conn)
         _remove_edc_rows(conn)
-        conn.execute(
-            "DELETE FROM membership WHERE vehicle_id IN (SELECT id FROM vehicles WHERE source = ?) "
-            "OR cluster_id IN (SELECT cluster_id FROM clusters WHERE source = ?)",
-            (FLAT_SOURCE, FLAT_SOURCE),
-        )
-        conn.execute("DELETE FROM vehicles WHERE source = ?", (FLAT_SOURCE,))
-        conn.execute("DELETE FROM clusters WHERE source = ?", (FLAT_SOURCE,))
+        _remove_flat_rows(conn)
         for row in rows:
             scope = (row.get("scope") or "").strip()
             cluster_id = (row.get("cluster_id") or "").strip()
