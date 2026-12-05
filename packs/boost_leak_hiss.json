@@ -48,8 +48,8 @@
       "type": "boolean",
       "title": "Leak found on the pressure test",
       "condition": "KEY_OFF",
-      "instruction": "Engine cold and off. Take the intake pipe off the turbo inlet, cap the inlet with a leak tester, and pressurize to the test pressure from your manual. Some slow seepage past the turbo and valves is normal. Is there a loud hiss or fast pressure drop?",
-      "safeguard": "Engine off the whole time. Don't go over the manual's test pressure, and keep your face away from the couplers while pressurized.",
+      "instruction": "Engine cold and off. Take the intake pipe off the turbo inlet, cap the inlet with a leak tester, and pressurize to the test pressure you picked in preparation: {fact:leak_test_pressure}, unless your service manual says otherwise. Then disconnect the air source and watch the gauge: a slow drop of {fact:leakdown_normal} is normal. Is there a loud hiss or a faster drop?",
+      "safeguard": "Engine off the whole time. Never go above your service manual's test pressure or the boost your turbo makes, whichever is lower, and keep your face away from the couplers while pressurized.",
       "next": {
         "YES": "COUPLER",
         "NO": "TERMINAL-NO_LEAK_FOUND"
@@ -60,7 +60,7 @@
       "type": "boolean",
       "title": "Bubbles at an intercooler coupler or clamp",
       "condition": "KEY_OFF",
-      "instruction": "Get access to the intercooler and its couplers, usually by folding back the wheel well liner on the side the hiss comes from. Spray soapy water on every intercooler coupler and clamp. Any bubbles?",
+      "instruction": "Reconnect the air source and hold the system at your test pressure for every bubble check, since it bleeds down within seconds once disconnected. Get access to the intercooler and its couplers, usually by folding back the wheel well liner on the side the hiss comes from. Spray soapy water on every intercooler coupler and clamp. Any bubbles?",
       "safeguard": "Car on jack stands if you're under it, never just the jack.",
       "next": {
         "YES": "TERMINAL-FIX_COUPLER",
@@ -72,7 +72,7 @@
       "type": "boolean",
       "title": "Bubbles at the charge pipe or throttle body joint",
       "condition": "KEY_OFF",
-      "instruction": "Follow the charge pipe from the intercooler up to the throttle body and spray every joint, molded seam and O-ring connection. Any bubbles?",
+      "instruction": "With the system still held at test pressure, follow the charge pipe from the intercooler up to the throttle body and spray every joint, molded seam and O-ring connection. Any bubbles?",
       "safeguard": "Don't pry on the plastic pipe while it's pressurized.",
       "next": {
         "YES": "TERMINAL-FIX_CHARGE_PIPE",
@@ -84,7 +84,7 @@
       "type": "boolean",
       "title": "Bubbles or hiss at the diverter valve",
       "condition": "KEY_OFF",
-      "instruction": "Spray the diverter or blow-off valve, around its mounting face and body. Any bubbles or hiss?",
+      "instruction": "With the system still held at test pressure, spray the diverter or blow-off valve, around its mounting face and body. Any bubbles or hiss?",
       "safeguard": "Disconnect the battery before you unplug or remove the valve.",
       "next": {
         "YES": "TERMINAL-FIX_DV",
@@ -96,7 +96,7 @@
       "type": "boolean",
       "title": "Bubbles at the intercooler tanks or core",
       "condition": "KEY_OFF",
-      "instruction": "Spray both plastic end tanks, the seams where the tanks meet the core, and the core face you can reach. Any bubbles?",
+      "instruction": "With the system still held at test pressure, spray both plastic end tanks, the seams where the tanks meet the core, and the core face you can reach. Any bubbles?",
       "safeguard": "Look for an oily film too: old cracks often show as oil residue before they bubble.",
       "next": {
         "YES": "TERMINAL-FIX_INTERCOOLER",
@@ -118,7 +118,7 @@
       "Build a boost leak tester from hardware-store parts: a PVC or rubber cap that fits the turbo inlet (measure the opening first), a tire valve stem pushed through a hole drilled in the cap, and a hose clamp to hold the cap on. A ready-made tester for your engine also works.",
       "Let the engine cool completely before you start.",
       "Chock the wheels that stay on the ground.",
-      "Look up the leak-test pressure for your engine in the service manual. Don't guess it."
+      "Plan the leak-test pressure: {fact:leak_test_pressure}. If your service manual gives a different value, use the manual's."
     ]
   },
   "procedures": {
@@ -173,21 +173,21 @@
     "FIX_DV": {
       "title": "Fix: Diverter Valve",
       "parts": [
-        "New diverter valve: the updated OEM valve or an aftermarket metal-piston valve (check fitment for your engine code)",
+        "New diverter valve: the updated OEM piston valve ({fact:dv_part}) or an aftermarket metal-piston valve",
         "Or a diaphragm rebuild kit for the original valve"
       ],
       "tools": [
-        "Torx bits that fit the valve screws"
+        "{fact:dv_tool}"
       ],
       "steps": [
         "Release the leak-tester pressure and disconnect the air supply before you loosen or remove anything.",
         "Disconnect the battery's negative terminal.",
         "Remove whatever blocks access to the valve, such as the engine cover and intake pieces.",
         "Unplug the valve's electrical connector.",
-        "Remove the valve's screws and pull it straight out.",
+        "Remove the valve's mounting bolts ({fact:dv_fasteners}) and pull it straight out.",
         "Inspect the diaphragm. If it's torn or stretched, this is your leak.",
         "Clean the mounting face and fit the new valve with its gasket or O-ring seated.",
-        "Tighten the screws evenly and only snug. They usually thread into aluminum and strip easily.",
+        "Tighten the bolts evenly to {fact:dv_torque}. They thread into the turbo housing and strip easily if overtightened.",
         "Plug the connector back in, reconnect the battery, and re-run the leak test."
       ],
       "labor_hours": [
@@ -234,5 +234,41 @@
     "Test drive and listen. The hiss should be gone.",
     "If you can log data, do a pull in a middle gear and check that actual boost tracks requested boost.",
     "Recheck the clamps after your next few drives."
-  ]
+  ],
+  "facts": {
+    "leak_test_pressure": {
+      "text": "at least 5 psi, and never more than the boost your turbo makes",
+      "cite": "The Drive, boost leak test guide",
+      "url": "https://www.thedrive.com/guides-and-gear/how-to-perform-a-boost-leak-test"
+    },
+    "leakdown_normal": {
+      "text": "about 1 psi per second",
+      "cite": "The Drive, boost leak test guide",
+      "url": "https://www.thedrive.com/guides-and-gear/how-to-perform-a-boost-leak-test"
+    },
+    "dv_part": {
+      "text": "06H145710D",
+      "cite": "ECS Tuning, B7 A4 2.0T diverter valves",
+      "url": "https://www.ecstuning.com/Audi-B7_A4-FWD-2.0T/Engine/Turbocharger/Diverter_Valve/",
+      "applies_to": "listed for the B7 A4 2.0T; check fitment for other cars"
+    },
+    "dv_fasteners": {
+      "text": "three bolts",
+      "cite": "DAP, 2.0T diverter valve DIY",
+      "url": "https://shopdap.com/blog/post/how-to-check-install-20t-tsi-dv-diverter-valve.html",
+      "applies_to": "2.0T FSI/TSI with the factory K03 turbo"
+    },
+    "dv_tool": {
+      "text": "5 mm Allen key, long reach or with a short extension",
+      "cite": "DAP, 2.0T diverter valve DIY",
+      "url": "https://shopdap.com/blog/post/how-to-check-install-20t-tsi-dv-diverter-valve.html",
+      "applies_to": "2.0T FSI/TSI with the factory K03 turbo"
+    },
+    "dv_torque": {
+      "text": "7 Nm",
+      "cite": "DAP, 2.0T diverter valve DIY",
+      "url": "https://shopdap.com/blog/post/how-to-check-install-20t-tsi-dv-diverter-valve.html",
+      "applies_to": "2.0T FSI/TSI with the factory K03 turbo"
+    }
+  }
 }

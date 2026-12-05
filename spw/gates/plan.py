@@ -161,6 +161,17 @@ def plan_markdown(pack: Pack, vehicle: str = "", kb_path: str | Path = KB_PATH) 
     if pack.verify:
         out += [f"## {_bracket('After Any Fix')}", ""]
         out += [f"{i}. {s}" for i, s in enumerate(pack.verify, 1)] + [""]
+
+    if pack.facts:
+        out += [f"## {_bracket('Sources')}", "",
+                "Every number in the steps comes from one of these sources. Repair times are rough DIY estimates, not cited. Check each number against your own vehicle before relying on it.", ""]
+        seen: set[str] = set()
+        for fact in pack.facts.values():
+            line = f"- **{fact['cite']}**: {fact['url']}"
+            if line not in seen:
+                seen.add(line)
+                out.append(line)
+        out.append("")
     return "\n".join(out).rstrip() + "\n"
 
 
