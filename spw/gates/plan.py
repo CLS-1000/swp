@@ -109,6 +109,52 @@ def _bracket(title: str) -> str:
     return title if title.startswith("[") else f"[{title}]"
 
 
+def _first_sentence(text: str) -> str:
+    m = re.match(r"(.+?[.!?])(\s|$)", text)
+    return m.group(1) if m else text
+
+
+def _mermaid_label(text: str) -> str:
+    return text.replace('"', "'")
+
+
+def plan_mermaid(pack: Pack) -> str:
+    """Diagnosis flowchart drawn from the gate graph itself, so the picture can't drift from the steps."""
+    order = plan_order(pack)
+    lines = ["flowchart TD"]
+    terminals: dict[str, str] = {}
+    for n, gid in enumerate(order, 1):
+        lines.append(f'    S{n}["Step {n}: {_mermaid_label(pack.gates[gid]["title"])}"]')
+    for n, gid in enumerate(order, 1):
+        for outcome, target in pack.gates[gid]["next"].items():
+            m = TERMINAL_RE.match(target)
+            if m:
+                code = m.group(1)
+                if code not in terminals:
+                    node = f"T_{code}"
+                    proc = pack.procedure(code)
+                    label = proc["title"] if proc else "Stop: " + _first_sentence(pack.terminal_text(code))
+                    shape = f'(["{_mermaid_label(label)}"])' if proc else f'["{_mermaid_label(label)}"]'
+                    terminals[code] = node
+                    lines.append(f"    {node}{shape}")
+                dest = terminals[code]
+            else:
+                dest = f"S{order.index(target) + 1}"
+            lines.append(f"    S{n} -->|{OUTCOME_WORD.get(outcome, outcome)}| {dest}")
+    return "\n".join(lines)
+
+
+def _terminal_sources(pack: Pack, order: list[str]) -> dict[str, list[int]]:
+    """Which step numbers lead to each terminal code."""
+    sources: dict[str, list[int]] = {}
+    for n, gid in enumerate(order, 1):
+        for target in pack.gates[gid]["next"].values():
+            m = TERMINAL_RE.match(target)
+            if m:
+                sources.setdefault(m.group(1), []).append(n)
+    return sources
+
+
 def plan_markdown(pack: Pack, vehicle: str = "", kb_path: str | Path = KB_PATH) -> str:
     """The whole service plan for a pack as one markdown document."""
     out: list[str] = [f"# {_bracket('Service Plan — ' + pack.data.get('title', pack.id))}", ""]
@@ -126,6 +172,10 @@ def plan_markdown(pack: Pack, vehicle: str = "", kb_path: str | Path = KB_PATH) 
         if prep.get("tools"):
             out += ["**Tools:**", ""] + [f"- {t}" for t in prep["tools"]] + [""]
         out += [f"{i}. {s}" for i, s in enumerate(prep["steps"], 1)] + [""]
+
+    out += [f"## {_bracket('Diagnosis Flowchart')}", "",
+            "The same steps as below, drawn from the step graph. Follow the arrows; every path ends at a fix or a stop.", "",
+            "```mermaid", plan_mermaid(pack), "```", ""]
 
     out += [f"## {_bracket('Diagnosis')}", ""]
     for n, gid in enumerate(order, 1):
@@ -156,7 +206,12 @@ def plan_markdown(pack: Pack, vehicle: str = "", kb_path: str | Path = KB_PATH) 
     others = [c for c in pack.data.get("terminals", {}) if not pack.procedure(c)]
     if others:
         out += [f"## {_bracket('Other Outcomes')}", ""]
-        out += [f"- {pack.terminal_text(c)}" for c in others] + [""]
+        sources = _terminal_sources(pack, order)
+        for c in others:
+            steps = sources.get(c, [])
+            where = ("From step " + ", ".join(str(n) for n in steps) + ": ") if steps else ""
+            out.append(f"- {where}{_first_sentence(pack.terminal_text(c))}")
+        out.append("")
 
     if pack.verify:
         out += [f"## {_bracket('After Any Fix')}", ""]
