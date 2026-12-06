@@ -11,6 +11,7 @@
   "terminals": {
     "CAPTURE_DTCS": "DTCs not captured yet. Pull and record codes from every module before anything else.",
     "NOT_BOOST": "The noise doesn't follow boost, so this is probably not a charge-air leak. Check for an exhaust leak at the downpipe and flex section, a loose wheel well liner, or the PCV system next.",
+    "FIX_INTAKE": "Intake side is open or blocked. Clear the debris, check the turbo inlet for damage, reconnect the intake properly, then retest.",
     "NO_LEAK_FOUND": "The charge system holds pressure with no leak found. Recheck the coupler clamps under load, then look at the exhaust side and the turbo itself.",
     "FIX_COUPLER": "Leak is at an intercooler coupler or clamp. Replace the coupler and clamps, clean the oil off both pipe ends, seat each clamp just behind the pipe bead, then retest.",
     "FIX_CHARGE_PIPE": "Leak is at the charge pipe to the throttle body. Replace the O-ring and clip, or the whole pipe if it's cracked, make sure it seats and locks, then retest.",
@@ -39,8 +40,20 @@
       "instruction": "On a test drive, does the hiss come on only when you accelerate, stop the moment you lift off the gas, and stay quiet at idle?",
       "safeguard": "Have a helper listen, or listen yourself only where it's safe and legal. Don't do hard pulls on a suspected leak.",
       "next": {
-        "YES": "LEAKTEST",
+        "YES": "INTAKE",
         "NO": "TERMINAL-NOT_BOOST"
+      }
+    },
+    {
+      "id": "INTAKE",
+      "type": "boolean",
+      "title": "Intake side disconnected, cracked or blocked",
+      "condition": "KEY_OFF",
+      "instruction": "Before any pressure test, look at the intake side: follow the pipe from the airbox and filter to the turbo inlet. Is any section disconnected, cracked or loose at a clamp, or is the filter or airbox packed with leaves or debris? A gap here makes a loud sucking hiss under boost.",
+      "safeguard": "Engine off and cool. Don't run the engine with the intake open or the filter out.",
+      "next": {
+        "YES": "TERMINAL-FIX_INTAKE",
+        "NO": "LEAKTEST"
       }
     },
     {
@@ -122,6 +135,31 @@
     ]
   },
   "procedures": {
+    "FIX_INTAKE": {
+      "title": "Fix: Intake Disconnected or Blocked",
+      "parts": [
+        "Air filter, if it's torn or packed with debris",
+        "Intake coupler or clamp, if the old one is cracked or worn"
+      ],
+      "tools": [
+        "Screwdriver or socket for the intake clamps",
+        "Flashlight",
+        "Shop vacuum",
+        "MAF sensor cleaner, if the sensor is dirty"
+      ],
+      "steps": [
+        "Remove all leaves and debris from the airbox, the filter and the whole intake pipe down to the turbo inlet. Replace the filter if it's torn or packed.",
+        "With the engine off and cold, take the pipe off the turbo inlet and look at the compressor wheel with a flashlight. The blades should have clean, sharp edges with no nicks or bent tips.",
+        "Spin the compressor wheel by hand. It should turn smoothly with no rubbing and no real side-to-side play. If it's damaged or rubs, stop and have the turbo checked before driving.",
+        "If the gap was after the MAF sensor and the sensor looks dirty, clean it with MAF cleaner only. Never touch the sensing element.",
+        "Reconnect every intake section so it's fully seated on both ends, with the clamps tight. Replace any cracked coupler or worn clamp, since that's usually how a pipe comes off.",
+        "Clear the codes and test drive. If the hiss is gone and power is normal, you're done. If it still hisses under boost or feels weak, come back and run the pressure test."
+      ],
+      "labor_hours": [
+        0.25,
+        1
+      ]
+    },
     "FIX_COUPLER": {
       "title": "Fix: Coupler or Clamp",
       "parts": [
@@ -228,7 +266,7 @@
     }
   },
   "verify": [
-    "Release the tester pressure, remove the leak tester, and refit the intake pipe to the turbo inlet with its clamp tight.",
+    "If you ran the pressure test: release the tester pressure, remove the leak tester, and refit the intake pipe to the turbo inlet with its clamp tight.",
     "Reinstall the engine cover and anything else you removed, and make sure the battery is reconnected.",
     "Clear the codes with a scanner or VCDS.",
     "Test drive and listen. The hiss should be gone.",

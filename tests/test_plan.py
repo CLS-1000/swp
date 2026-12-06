@@ -60,8 +60,8 @@ def walk_to(pack: Pack, answers: list[bool]):
 
 def test_flow_end_shows_the_full_fix_procedure():
     pack = load_pack(PACK_PATH)
-    # DTCs yes, follows boost yes, leak found yes, coupler yes
-    st = walk_to(pack, [True, True, True, True])
+    # DTCs yes, follows boost yes, intake fine (no), leak found yes, coupler yes
+    st = walk_to(pack, [True, True, False, True, True])
     assert st.kind == "TERMINAL" and st.terminal == "FIX_COUPLER"
     assert st.text.startswith(pack.terminal_text("FIX_COUPLER"))
     for step in pack.procedure("FIX_COUPLER")["steps"]:
@@ -149,7 +149,8 @@ def test_numeric_gates_show_criteria_or_unverified(tmp_path):
 def test_fix_procedures_depressurize_first_and_verify_restores():
     pack = load_pack(PACK_PATH)
     for code in pack.data["procedures"]:
-        assert "Release the leak-tester pressure" in pack.procedure(code)["steps"][0]
+        if code != "FIX_INTAKE":  # found before any pressure test
+            assert "Release the leak-tester pressure" in pack.procedure(code)["steps"][0]
     assert "remove the leak tester" in pack.verify[0]
 
 
@@ -241,3 +242,12 @@ def test_bubble_checks_hold_test_pressure_and_respect_manual():
         assert pack.gates[gid]["instruction"].startswith("With the system still held at test pressure")
     assert "unless your service manual says otherwise" in pack.gates["LEAKTEST"]["instruction"]
     assert "service manual's test pressure" in pack.gates["LEAKTEST"]["safeguard"]
+
+
+def test_intake_side_is_checked_before_the_pressure_test():
+    pack = load_pack(PACK_PATH)
+    assert pack.gates["BOOST_ONLY"]["next"]["YES"] == "INTAKE"
+    assert pack.gates["INTAKE"]["next"] == {"YES": "TERMINAL-FIX_INTAKE", "NO": "LEAKTEST"}
+    st = walk_to(pack, [True, True, True])  # DTCs, follows boost, intake open
+    assert st.terminal == "FIX_INTAKE"
+    assert "compressor wheel" in st.text and "Release the leak-tester pressure" not in st.text
