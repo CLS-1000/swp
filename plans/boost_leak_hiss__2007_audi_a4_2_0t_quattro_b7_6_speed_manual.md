@@ -21,11 +21,52 @@ Start at step one and follow the arrow under each step to the next one. Every st
 3. Chock the wheels that stay on the ground.
 4. Plan the leak-test pressure: at least 5 psi, and never more than the boost your turbo makes [The Drive, boost leak test guide]. If your service manual gives a different value, use the manual's.
 
+## [Diagnosis Flowchart]
+
+The same steps as below, drawn from the step graph. Follow the arrows; every path ends at a fix or a stop.
+
+```mermaid
+flowchart TD
+    S1["Step 1: All codes recorded"]
+    S2["Step 2: Hiss follows boost"]
+    S3["Step 3: Intake side disconnected, cracked or blocked"]
+    S4["Step 4: Leak found on the pressure test"]
+    S5["Step 5: Bubbles at an intercooler coupler or clamp"]
+    S6["Step 6: Bubbles at the charge pipe or throttle body joint"]
+    S7["Step 7: Bubbles or hiss at the diverter valve"]
+    S8["Step 8: Bubbles at the intercooler tanks or core"]
+    S1 -->|Yes| S2
+    T_CAPTURE_DTCS["Stop: DTCs not captured yet."]
+    S1 -->|No| T_CAPTURE_DTCS
+    S2 -->|Yes| S3
+    T_NOT_BOOST["Stop: The noise doesn't follow boost, so this is probably not a charge-air leak."]
+    S2 -->|No| T_NOT_BOOST
+    T_FIX_INTAKE(["Fix: Intake Disconnected or Blocked"])
+    S3 -->|Yes| T_FIX_INTAKE
+    S3 -->|No| S4
+    S4 -->|Yes| S5
+    T_NO_LEAK_FOUND["Stop: The charge system holds pressure with no leak found."]
+    S4 -->|No| T_NO_LEAK_FOUND
+    T_FIX_COUPLER(["Fix: Coupler or Clamp"])
+    S5 -->|Yes| T_FIX_COUPLER
+    S5 -->|No| S6
+    T_FIX_CHARGE_PIPE(["Fix: Charge Pipe to the Throttle Body"])
+    S6 -->|Yes| T_FIX_CHARGE_PIPE
+    S6 -->|No| S7
+    T_FIX_DV(["Fix: Diverter Valve"])
+    S7 -->|Yes| T_FIX_DV
+    S7 -->|No| S8
+    T_FIX_INTERCOOLER(["Fix: Cracked Intercooler"])
+    S8 -->|Yes| T_FIX_INTERCOOLER
+    T_LEAK_ELSEWHERE["Stop: There's a leak, but not at the usual spots."]
+    S8 -->|No| T_LEAK_ELSEWHERE
+```
+
 ## [Diagnosis]
 
-### [Step 1 — DTCs captured]
+### [Step 1 — All codes recorded]
 
-Scan every module and write down all stored and pending codes. Underboost and lean codes back up a leak. Do not clear anything.
+Scan every module and write down all stored and pending codes. Underboost codes back up a boost leak; lean codes point more toward a vacuum or PCV leak after the throttle. Do not clear anything. Have you recorded every code from every module?
 
 **Safeguard:** Do not disconnect the battery or clear codes until every DTC is recorded.
 
@@ -61,7 +102,7 @@ Engine cold and off. Take the intake pipe off the turbo inlet, cap the inlet wit
 
 ### [Step 5 — Bubbles at an intercooler coupler or clamp]
 
-Reconnect the air source and hold the system at your test pressure for every bubble check, since it bleeds down within seconds once disconnected. Get access to the intercooler and its couplers, usually by folding back the wheel well liner on the side the hiss comes from. Spray soapy water on every intercooler coupler and clamp. Any bubbles?
+Reconnect the air source and hold the system at your test pressure for every bubble check, since it bleeds down within seconds once disconnected. Your car may have more than one intercooler: two side-mount intercoolers, one behind each front corner [1A Auto, B7 A4 intercooler replacement; B7 A4 2.0T; check your own car]. Get access to each intercooler and its couplers, usually by folding back the wheel well liner on that side. Spray soapy water on every coupler and clamp, including the pipe that joins the intercoolers if there are two. Any bubbles?
 
 **Safeguard:** Car on jack stands if you're under it, never just the jack.
 
@@ -70,7 +111,7 @@ Reconnect the air source and hold the system at your test pressure for every bub
 
 ### [Step 6 — Bubbles at the charge pipe or throttle body joint]
 
-With the system still held at test pressure, follow the charge pipe from the intercooler up to the throttle body and spray every joint, molded seam and O-ring connection. Any bubbles?
+With the system still held at test pressure, follow the charge pipe from the last intercooler up to the throttle body and spray every joint, molded seam and O-ring connection. Any bubbles?
 
 **Safeguard:** Don't pry on the plastic pipe while it's pressurized.
 
@@ -88,12 +129,12 @@ With the system still held at test pressure, spray the diverter or blow-off valv
 
 ### [Step 8 — Bubbles at the intercooler tanks or core]
 
-With the system still held at test pressure, spray both plastic end tanks, the seams where the tanks meet the core, and the core face you can reach. Any bubbles?
+With the system still held at test pressure, spray both plastic end tanks of every intercooler, the seams where the tanks meet the core, and the core face you can reach. Any bubbles?
 
 **Safeguard:** Look for an oily film too: old cracks often show as oil residue before they bubble.
 
 - **Yes** → go to [Fix: Cracked Intercooler]
-- **No** → stop: There's a leak, but not at the usual four spots. Spray every other joint from the turbo outlet to the intake manifold, including vacuum lines and sensor ports.
+- **No** → stop: There's a leak, but not at the usual spots. Spray every other joint from the turbo outlet to the intake manifold, including vacuum lines and sensor ports.
 
 ## [Fixes]
 
@@ -197,11 +238,11 @@ Leak is at the diverter valve. Replace it with the updated OEM valve or an after
 
 ### [Fix: Cracked Intercooler]
 
-Intercooler tank or core is cracked. Replace the intercooler with new couplers and clamps. Many cars need the front bumper cover off for this. Retest before closing up.
+An intercooler tank or core is cracked. Replace that intercooler with new couplers and clamps. Many cars need the front bumper cover off for this. Retest before closing up.
 
 **Parts:**
 
-- New intercooler (OEM or same-type aftermarket)
+- New intercooler for the side that's cracked (OEM or same-type aftermarket)
 - New couplers and clamps while it's out
 
 **Tools:**
@@ -213,7 +254,7 @@ Intercooler tank or core is cracked. Replace the intercooler with new couplers a
 
 1. Release the leak-tester pressure and disconnect the air supply before you loosen or remove anything.
 2. Disconnect the battery's negative terminal.
-3. Raise the car onto jack stands and remove the wheel on the intercooler side.
+3. Raise the car onto jack stands and remove the wheel on the side of the cracked intercooler.
 4. Remove the wheel well liner and the lower splash shield.
 5. Remove the front bumper cover if your car needs it for access. Look up the bumper-cover removal for your model.
 6. Loosen the couplers on both intercooler ends and pull them off.
@@ -228,10 +269,10 @@ Intercooler tank or core is cracked. Replace the intercooler with new couplers a
 
 ## [Other Outcomes]
 
-- DTCs not captured yet. Pull and record codes from every module before anything else.
-- The noise doesn't follow boost, so this is probably not a charge-air leak. Check for an exhaust leak at the downpipe and flex section, a loose wheel well liner, or the PCV system next.
-- The charge system holds pressure with no leak found. Recheck the coupler clamps under load, then look at the exhaust side and the turbo itself.
-- There's a leak, but not at the usual four spots. Spray every other joint from the turbo outlet to the intake manifold, including vacuum lines and sensor ports.
+- From step 1: DTCs not captured yet.
+- From step 2: The noise doesn't follow boost, so this is probably not a charge-air leak.
+- From step 4: The charge system holds pressure with no leak found.
+- From step 8: There's a leak, but not at the usual spots.
 
 ## [After Any Fix]
 
@@ -249,3 +290,4 @@ Every number in the steps comes from one of these sources. Repair times are roug
 - **The Drive, boost leak test guide**: https://www.thedrive.com/guides-and-gear/how-to-perform-a-boost-leak-test
 - **ECS Tuning, B7 A4 2.0T diverter valves**: https://www.ecstuning.com/Audi-B7_A4-FWD-2.0T/Engine/Turbocharger/Diverter_Valve/
 - **DAP, 2.0T diverter valve DIY**: https://shopdap.com/blog/post/how-to-check-install-20t-tsi-dv-diverter-valve.html
+- **1A Auto, B7 A4 intercooler replacement**: https://www.1aauto.com/front-lock-carrier-service-position-plus-04-09-audi-a4-b7/video/46604

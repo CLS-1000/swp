@@ -135,7 +135,7 @@ def test_plan_numbers_steps_from_the_start_gate():
     data = copy.deepcopy(raw())
     data["gates"].reverse()  # start gate is now last in the array
     md = plan_markdown(Pack(data))
-    assert "### [Step 1 — DTCs captured]" in md
+    assert "### [Step 1 — All codes recorded]" in md
 
 
 def test_numeric_gates_show_criteria_or_unverified(tmp_path):
@@ -251,3 +251,26 @@ def test_intake_side_is_checked_before_the_pressure_test():
     st = walk_to(pack, [True, True, True])  # DTCs, follows boost, intake open
     assert st.terminal == "FIX_INTAKE"
     assert "compressor wheel" in st.text and "Release the leak-tester pressure" not in st.text
+
+
+def test_flowchart_is_drawn_from_the_gate_graph():
+    from spw.gates.plan import plan_mermaid
+
+    pack = load_pack(PACK_PATH)
+    chart = plan_mermaid(pack)
+    edges = sum(len(g["next"]) for g in pack.gates.values())
+    assert chart.count("-->") == edges
+    assert 'S4 -->|No| T_NO_LEAK_FOUND' in chart  # failed pressure test stops; it does not go on to the charge pipe
+    assert "```mermaid" in plan_markdown(pack)
+
+
+def test_other_outcomes_name_the_step_they_come_from():
+    md = plan_markdown(load_pack(PACK_PATH))
+    section = md.split("## [Other Outcomes]")[1].split("## [")[0]
+    assert "- From step 1: DTCs not captured yet." in section
+    assert "Check for an exhaust leak" not in section  # full stop text lives at the step, not repeated here
+
+
+def test_dtc_step_does_not_tie_lean_codes_to_a_boost_leak():
+    instr = load_pack(PACK_PATH).gates["DTCS"]["instruction"]
+    assert "Underboost codes back up a boost leak" in instr and "lean codes point more toward a vacuum or PCV leak" in instr
