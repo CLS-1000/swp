@@ -19,7 +19,7 @@ Start at step one and follow the arrow under each step to the next one. Every st
 1. Build a boost leak tester from hardware-store parts: a PVC or rubber cap that fits the turbo inlet (measure the opening first), a tire valve stem pushed through a hole drilled in the cap, and a hose clamp to hold the cap on. A ready-made tester for your engine also works.
 2. Let the engine cool completely before you start.
 3. Chock the wheels that stay on the ground.
-4. Look up the leak-test pressure for your engine in the service manual. Don't guess it.
+4. Plan the leak-test pressure: at least 5 psi, and never more than the boost your turbo makes [The Drive, boost leak test guide]. If your service manual gives a different value, use the manual's.
 
 ## [Diagnosis]
 
@@ -41,45 +41,54 @@ On a test drive, does the hiss come on only when you accelerate, stop the moment
 - **Yes** → go to step 3
 - **No** → stop: The noise doesn't follow boost, so this is probably not a charge-air leak. Check for an exhaust leak at the downpipe and flex section, a loose wheel well liner, or the PCV system next.
 
-### [Step 3 — Leak found on the pressure test]
+### [Step 3 — Intake side disconnected, cracked or blocked]
 
-Engine cold and off. Take the intake pipe off the turbo inlet, cap the inlet with a leak tester, and pressurize to the test pressure from your manual. Some slow seepage past the turbo and valves is normal. Is there a loud hiss or fast pressure drop?
+Before any pressure test, look at the intake side: follow the pipe from the airbox and filter to the turbo inlet. Is any section disconnected, cracked or loose at a clamp, or is the filter or airbox packed with leaves or debris? A gap here makes a loud sucking hiss under boost.
 
-**Safeguard:** Engine off the whole time. Don't go over the manual's test pressure, and keep your face away from the couplers while pressurized.
+**Safeguard:** Engine off and cool. Don't run the engine with the intake open or the filter out.
 
-- **Yes** → go to step 4
+- **Yes** → go to [Fix: Intake Disconnected or Blocked]
+- **No** → go to step 4
+
+### [Step 4 — Leak found on the pressure test]
+
+Engine cold and off. Take the intake pipe off the turbo inlet, cap the inlet with a leak tester, and pressurize to the test pressure you picked in preparation: at least 5 psi, and never more than the boost your turbo makes [The Drive, boost leak test guide], unless your service manual says otherwise. Then disconnect the air source and watch the gauge: a slow drop of about 1 psi per second [The Drive, boost leak test guide] is normal. Is there a loud hiss or a faster drop?
+
+**Safeguard:** Engine off the whole time. Never go above your service manual's test pressure or the boost your turbo makes, whichever is lower, and keep your face away from the couplers while pressurized.
+
+- **Yes** → go to step 5
 - **No** → stop: The charge system holds pressure with no leak found. Recheck the coupler clamps under load, then look at the exhaust side and the turbo itself.
 
-### [Step 4 — Bubbles at an intercooler coupler or clamp]
+### [Step 5 — Bubbles at an intercooler coupler or clamp]
 
-Get access to the intercooler and its couplers, usually by folding back the wheel well liner on the side the hiss comes from. Spray soapy water on every intercooler coupler and clamp. Any bubbles?
+Reconnect the air source and hold the system at your test pressure for every bubble check, since it bleeds down within seconds once disconnected. Get access to the intercooler and its couplers, usually by folding back the wheel well liner on the side the hiss comes from. Spray soapy water on every intercooler coupler and clamp. Any bubbles?
 
 **Safeguard:** Car on jack stands if you're under it, never just the jack.
 
 - **Yes** → go to [Fix: Coupler or Clamp]
-- **No** → go to step 5
+- **No** → go to step 6
 
-### [Step 5 — Bubbles at the charge pipe or throttle body joint]
+### [Step 6 — Bubbles at the charge pipe or throttle body joint]
 
-Follow the charge pipe from the intercooler up to the throttle body and spray every joint, molded seam and O-ring connection. Any bubbles?
+With the system still held at test pressure, follow the charge pipe from the intercooler up to the throttle body and spray every joint, molded seam and O-ring connection. Any bubbles?
 
 **Safeguard:** Don't pry on the plastic pipe while it's pressurized.
 
 - **Yes** → go to [Fix: Charge Pipe to the Throttle Body]
-- **No** → go to step 6
+- **No** → go to step 7
 
-### [Step 6 — Bubbles or hiss at the diverter valve]
+### [Step 7 — Bubbles or hiss at the diverter valve]
 
-Spray the diverter or blow-off valve, around its mounting face and body. Any bubbles or hiss?
+With the system still held at test pressure, spray the diverter or blow-off valve, around its mounting face and body. Any bubbles or hiss?
 
 **Safeguard:** Disconnect the battery before you unplug or remove the valve.
 
 - **Yes** → go to [Fix: Diverter Valve]
-- **No** → go to step 7
+- **No** → go to step 8
 
-### [Step 7 — Bubbles at the intercooler tanks or core]
+### [Step 8 — Bubbles at the intercooler tanks or core]
 
-Spray both plastic end tanks, the seams where the tanks meet the core, and the core face you can reach. Any bubbles?
+With the system still held at test pressure, spray both plastic end tanks, the seams where the tanks meet the core, and the core face you can reach. Any bubbles?
 
 **Safeguard:** Look for an oily film too: old cracks often show as oil residue before they bubble.
 
@@ -87,6 +96,31 @@ Spray both plastic end tanks, the seams where the tanks meet the core, and the c
 - **No** → stop: There's a leak, but not at the usual four spots. Spray every other joint from the turbo outlet to the intake manifold, including vacuum lines and sensor ports.
 
 ## [Fixes]
+
+### [Fix: Intake Disconnected or Blocked]
+
+Intake side is open or blocked. Clear the debris, check the turbo inlet for damage, reconnect the intake properly, then retest.
+
+**Parts:**
+
+- Air filter, if it's torn or packed with debris
+- Intake coupler or clamp, if the old one is cracked or worn
+
+**Tools:**
+
+- Screwdriver or socket for the intake clamps
+- Flashlight
+- Shop vacuum
+- MAF sensor cleaner, if the sensor is dirty
+
+1. Remove all leaves and debris from the airbox, the filter and the whole intake pipe down to the turbo inlet. Replace the filter if it's torn or packed.
+2. With the engine off and cold, take the pipe off the turbo inlet and look at the compressor wheel with a flashlight. The blades should have clean, sharp edges with no nicks or bent tips.
+3. Spin the compressor wheel by hand. It should turn smoothly with no rubbing and no real side-to-side play. If it's damaged or rubs, stop and have the turbo checked before driving.
+4. If the gap was after the MAF sensor and the sensor looks dirty, clean it with MAF cleaner only. Never touch the sensing element.
+5. Reconnect every intake section so it's fully seated on both ends, with the clamps tight. Replace any cracked coupler or worn clamp, since that's usually how a pipe comes off.
+6. Clear the codes and test drive. If the hiss is gone and power is normal, you're done. If it still hisses under boost or feels weak, come back and run the pressure test.
+
+**Time:** about 15–60 minutes
 
 ### [Fix: Coupler or Clamp]
 
@@ -142,21 +176,21 @@ Leak is at the diverter valve. Replace it with the updated OEM valve or an after
 
 **Parts:**
 
-- New diverter valve: the updated OEM valve or an aftermarket metal-piston valve (check fitment for your engine code)
+- New diverter valve: the updated OEM piston valve (06H145710D [ECS Tuning, B7 A4 2.0T diverter valves; listed for the B7 A4 2.0T; check fitment for other cars]) or an aftermarket metal-piston valve
 - Or a diaphragm rebuild kit for the original valve
 
 **Tools:**
 
-- Torx bits that fit the valve screws
+- 5 mm Allen key, long reach or with a short extension [DAP, 2.0T diverter valve DIY; 2.0T FSI/TSI with the factory K03 turbo]
 
 1. Release the leak-tester pressure and disconnect the air supply before you loosen or remove anything.
 2. Disconnect the battery's negative terminal.
 3. Remove whatever blocks access to the valve, such as the engine cover and intake pieces.
 4. Unplug the valve's electrical connector.
-5. Remove the valve's screws and pull it straight out.
+5. Remove the valve's mounting bolts (three bolts [DAP, 2.0T diverter valve DIY; 2.0T FSI/TSI with the factory K03 turbo]) and pull it straight out.
 6. Inspect the diaphragm. If it's torn or stretched, this is your leak.
 7. Clean the mounting face and fit the new valve with its gasket or O-ring seated.
-8. Tighten the screws evenly and only snug. They usually thread into aluminum and strip easily.
+8. Tighten the bolts evenly to 7 Nm [DAP, 2.0T diverter valve DIY; 2.0T FSI/TSI with the factory K03 turbo]. They thread into the turbo housing and strip easily if overtightened.
 9. Plug the connector back in, reconnect the battery, and re-run the leak test.
 
 **Time:** about 30–60 minutes
@@ -201,9 +235,17 @@ Intercooler tank or core is cracked. Replace the intercooler with new couplers a
 
 ## [After Any Fix]
 
-1. Release the tester pressure, remove the leak tester, and refit the intake pipe to the turbo inlet with its clamp tight.
+1. If you ran the pressure test: release the tester pressure, remove the leak tester, and refit the intake pipe to the turbo inlet with its clamp tight.
 2. Reinstall the engine cover and anything else you removed, and make sure the battery is reconnected.
 3. Clear the codes with a scanner or VCDS.
 4. Test drive and listen. The hiss should be gone.
 5. If you can log data, do a pull in a middle gear and check that actual boost tracks requested boost.
 6. Recheck the clamps after your next few drives.
+
+## [Sources]
+
+Every number in the steps comes from one of these sources. Repair times are rough DIY estimates, not cited. Check each number against your own vehicle before relying on it.
+
+- **The Drive, boost leak test guide**: https://www.thedrive.com/guides-and-gear/how-to-perform-a-boost-leak-test
+- **ECS Tuning, B7 A4 2.0T diverter valves**: https://www.ecstuning.com/Audi-B7_A4-FWD-2.0T/Engine/Turbocharger/Diverter_Valve/
+- **DAP, 2.0T diverter valve DIY**: https://shopdap.com/blog/post/how-to-check-install-20t-tsi-dv-diverter-valve.html

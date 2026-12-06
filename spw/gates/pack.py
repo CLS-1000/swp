@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import re
+from urllib.parse import urlparse
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -58,6 +59,10 @@ class Pack:
     @property
     def prep(self) -> dict[str, Any] | None:
         return self.data.get("prep")
+
+    @property
+    def facts(self) -> dict[str, dict[str, str]]:
+        return dict(self.data.get("facts") or {})
 
     @property
     def verify(self) -> list[str]:
@@ -119,8 +124,8 @@ def check_pack(data: dict[str, Any]) -> list[str]:
                 problems.append(f"{gid}: threshold literal needs value")
         for field in TEXT_FIELDS:
             text = g.get(field) or ""
-            if re.search(r"\d", text):
-                problems.append(f"{gid}: digits in {field} (numbers must come from specs, not pack prose)")
+            if re.search(r"\d", _prose(text)):
+                problems.append(f"{gid}: digits in {field} (numbers must come from specs or cited facts, not pack prose)")
         if not g.get("instruction"):
             problems.append(f"{gid}: missing instruction")
         if not g.get("safeguard"):
@@ -138,9 +143,10 @@ def check_pack(data: dict[str, Any]) -> list[str]:
             elif m.group(1) not in terminals:
                 problems.append(f"{gid}: {outcome} -> undefined terminal {m.group(1)}")
     for code, text in terminals.items():
-        if re.search(r"\d", text):
+        if re.search(r"\d", _prose(text)):
             problems.append(f"terminal {code}: digits in text")
     problems += _check_service_plan(data, terminals)
+    problems += _check_facts(data)
     if not problems:
         seen: set[str] = set()
         stack = [data["start"]]
@@ -157,6 +163,105 @@ def check_pack(data: dict[str, Any]) -> list[str]:
     return problems
 
 
+FACT_RE = re.compile(r"\{fact:([A-Za-z_][A-Za-z0-9_]*)\}")
+FACT_KEY_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
+
+
+def _prose(text: str) -> str:
+    """Pack text with cited-fact placeholders removed: what the no-digits rule applies to."""
+    return FACT_RE.sub("", text)
+
+
+def _strs(value: Any) -> list[str]:
+    """The strings in a field that should be a list of strings; anything malformed yields nothing (check_pack reports it)."""
+    return [i for i in value if isinstance(i, str)] if isinstance(value, list) else []
+
+
+def _pack_strings(data: dict[str, Any]) -> list[str]:
+    """Every prose string in a pack that may hold a {fact:key} placeholder."""
+    out: list[str] = [data["title"]] if isinstance(data.get("title"), str) else []
+    for g in _list(data.get("gates")):
+        if isinstance(g, dict):
+            out += [g[f] for f in (*TEXT_FIELDS, "title") if isinstance(g.get(f), str)]
+    terminals = data.get("terminals")
+    out += [t for t in terminals.values() if isinstance(t, str)] if isinstance(terminals, dict) else []
+    prep = data.get("prep") if isinstance(data.get("prep"), dict) else {}
+    out += [prep["title"]] if isinstance(prep.get("title"), str) else []
+    for key in ("tools", "steps"):
+        out += _strs(prep.get(key))
+    procs = data.get("procedures") if isinstance(data.get("procedures"), dict) else {}
+    for proc in procs.values():
+        if isinstance(proc, dict):
+            out += [proc["title"]] if isinstance(proc.get("title"), str) else []
+            for key in ("parts", "tools", "steps"):
+                out += _strs(proc.get(key))
+    out += _strs(data.get("verify"))
+    return out
+
+
+def _list(value: Any) -> list[Any]:
+    return value if isinstance(value, list) else []
+
+
+def _source_url_ok(url: Any) -> bool:
+    if not isinstance(url, str):
+        return False
+    parts = urlparse(url)
+    return parts.scheme in ("http", "https") and bool(parts.hostname)
+
+
+def _check_facts(data: dict[str, Any]) -> list[str]:
+    """Cited facts: the one way a number gets into pack prose. Each needs text, a short cite and a source URL."""
+    facts = data.get("facts", {})
+    if not isinstance(facts, dict):
+        return ["facts: must be an object keyed by fact name"]
+    problems: list[str] = []
+    for key, fact in facts.items():
+        where = f"fact {key}"
+        if not FACT_KEY_RE.match(key):
+            problems.append(f"{where}: key must be letters, digits, underscore")
+        if not isinstance(fact, dict):
+            problems.append(f"{where}: must be an object")
+            continue
+        for field in ("text", "cite"):
+            if not isinstance(fact.get(field), str) or not fact[field].strip():
+                problems.append(f"{where}: missing {field}")
+        if not _source_url_ok(fact.get("url")):
+            problems.append(f"{where}: needs a source url")
+        if "applies_to" in fact and (not isinstance(fact["applies_to"], str) or not fact["applies_to"].strip()):
+            problems.append(f"{where}: applies_to must be a non-empty string")
+    used: set[str] = set()
+    for text in _pack_strings(data):
+        for key in FACT_RE.findall(text):
+            used.add(key)
+            if key not in facts:
+                problems.append(f"unknown fact {{fact:{key}}}")
+    problems += [f"fact {k}: never used" for k in facts if k not in used]
+    return problems
+
+
+def render_facts(data: dict[str, Any]) -> dict[str, Any]:
+    """Copy of a pack with each {fact:key} replaced by its text and cite, e.g. 'at least 5 psi [The Drive]'."""
+    facts = data.get("facts") or {}
+    if not facts:
+        return data
+
+    def cited(fact: dict[str, str]) -> str:
+        scope = f"; {fact['applies_to']}" if fact.get("applies_to") else ""
+        return f"{fact['text']} [{fact['cite']}{scope}]"
+
+    def sub(value: Any) -> Any:
+        if isinstance(value, str):
+            return FACT_RE.sub(lambda m: cited(facts[m.group(1)]), value)
+        if isinstance(value, list):
+            return [sub(v) for v in value]
+        if isinstance(value, dict):
+            return {k: (v if k == "facts" else sub(v)) for k, v in value.items()}
+        return value
+
+    return sub(data)
+
+
 def _check_text_list(where: str, items: Any, required: bool = False) -> list[str]:
     if items is None:
         return [f"{where}: missing"] if required else []
@@ -164,7 +269,8 @@ def _check_text_list(where: str, items: Any, required: bool = False) -> list[str
         return [f"{where}: must be a list of non-empty strings"]
     if required and not items:
         return [f"{where}: needs at least one entry"]
-    return [f"{where}: digits in text (numbers must come from specs, not pack prose)" for i in items if re.search(r"\d", i)][:1]
+    return [f"{where}: digits in text (numbers must come from specs or cited facts, not pack prose)"
+            for i in items if re.search(r"\d", _prose(i))][:1]
 
 
 def _check_service_plan(data: dict[str, Any], terminals: dict[str, str]) -> list[str]:
@@ -177,7 +283,7 @@ def _check_service_plan(data: dict[str, Any], terminals: dict[str, str]) -> list
         else:
             if "title" in prep and (not isinstance(prep["title"], str) or not prep["title"].strip()):
                 problems.append("prep.title: must be a non-empty string")
-            elif re.search(r"\d", str(prep.get("title", ""))):
+            elif re.search(r"\d", _prose(str(prep.get("title", "")))):
                 problems.append("prep.title: digits in title")
             problems += _check_text_list("prep.tools", prep.get("tools"))
             problems += _check_text_list("prep.steps", prep.get("steps"), required=True)
@@ -194,7 +300,7 @@ def _check_service_plan(data: dict[str, Any], terminals: dict[str, str]) -> list
         title = proc.get("title", "")
         if not isinstance(title, str) or not title.strip():
             problems.append(f"{where}: missing title")
-        elif re.search(r"\d", title):
+        elif re.search(r"\d", _prose(title)):
             problems.append(f"{where}: digits in title")
         problems += _check_text_list(f"{where}.parts", proc.get("parts"))
         problems += _check_text_list(f"{where}.tools", proc.get("tools"))
@@ -214,7 +320,7 @@ def load_pack(path: str | Path) -> Pack:
     problems = check_pack(data)
     if problems:
         raise PackError(problems)
-    return Pack(data)
+    return Pack(render_facts(data))
 
 
 def load_packs(directory: str | Path = PACKS_DIR) -> list[Pack]:
