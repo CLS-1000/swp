@@ -10,7 +10,7 @@ import re
 from pathlib import Path
 from typing import Any
 
-from spw import KB_PATH
+from spw import DEFAULT_DB_PATH, KB_PATH
 from spw.gates.pack import TERMINAL_RE, Pack
 
 OUTCOME_WORD = {"YES": "Yes", "NO": "No", "PASS": "Pass", "FAIL": "Fail", "LOW": "Low", "HIGH": "High"}
@@ -155,8 +155,13 @@ def _terminal_sources(pack: Pack, order: list[str]) -> dict[str, list[int]]:
     return sources
 
 
-def plan_markdown(pack: Pack, vehicle: str = "", kb_path: str | Path = KB_PATH) -> str:
+def plan_markdown(
+    pack: Pack, vehicle: str = "", kb_path: str | Path = KB_PATH, db_path: str | Path = DEFAULT_DB_PATH
+) -> str:
     """The whole service plan for a pack as one markdown document."""
+    from spw.donors import donor_markdown, pool_for_vehicle
+
+    pool = pool_for_vehicle(vehicle, db_path) if vehicle else None
     out: list[str] = [f"# {_bracket('Service Plan — ' + pack.data.get('title', pack.id))}", ""]
     meta = [f"**Pack:** `{pack.id}`"]
     if vehicle:
@@ -197,6 +202,7 @@ def plan_markdown(pack: Pack, vehicle: str = "", kb_path: str | Path = KB_PATH) 
             out += [f"### {_bracket(proc['title'])}", "", pack.terminal_text(code), ""]
             if proc.get("parts"):
                 out += ["**Parts:**", ""] + [f"- {p}" for p in proc["parts"]] + [""]
+            out += donor_markdown(proc.get("donors", []), pool)
             if proc.get("tools"):
                 out += ["**Tools:**", ""] + [f"- {t}" for t in proc["tools"]] + [""]
             out += [f"{i}. {s}" for i, s in enumerate(proc["steps"], 1)] + [""]
@@ -234,9 +240,9 @@ def slug(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "_", text.lower()).strip("_")
 
 
-def write_plan(pack: Pack, out_dir: str | Path, vehicle: str = "") -> Path:
+def write_plan(pack: Pack, out_dir: str | Path, vehicle: str = "", db_path: str | Path = DEFAULT_DB_PATH) -> Path:
     name = pack.id + (f"__{slug(vehicle)}" if vehicle else "") + ".md"
     path = Path(out_dir) / name
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(plan_markdown(pack, vehicle), encoding="utf-8")
+    path.write_text(plan_markdown(pack, vehicle, db_path=db_path), encoding="utf-8")
     return path
