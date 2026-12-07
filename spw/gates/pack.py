@@ -273,6 +273,27 @@ def _check_text_list(where: str, items: Any, required: bool = False) -> list[str
             for i in items if re.search(r"\d", _prose(i))][:1]
 
 
+DONOR_SCOPES = ("engine", "chassis_engine", "chassis", "generic")
+
+
+def _check_donors(where: str, donors: Any) -> list[str]:
+    """Optional per-part donor scope: which cars a used part can come from."""
+    if donors is None:
+        return []
+    if not isinstance(donors, list) or not donors:
+        return [f"{where}.donors: must be a non-empty list"]
+    problems: list[str] = []
+    for i, d in enumerate(donors):
+        if not isinstance(d, dict) or not isinstance(d.get("part"), str) or not d["part"].strip():
+            problems.append(f"{where}.donors[{i}]: needs a part name")
+            continue
+        if re.search(r"\d", d["part"]):
+            problems.append(f"{where}.donors[{i}]: digits in part name")
+        if d.get("scope") not in DONOR_SCOPES:
+            problems.append(f"{where}.donors[{i}]: scope must be one of {', '.join(DONOR_SCOPES)}")
+    return problems
+
+
 def _check_service_plan(data: dict[str, Any], terminals: dict[str, str]) -> list[str]:
     """Optional service-plan fields: prep (before the flow), procedures (per terminal), verify (after any fix)."""
     problems: list[str] = []
@@ -305,6 +326,7 @@ def _check_service_plan(data: dict[str, Any], terminals: dict[str, str]) -> list
         problems += _check_text_list(f"{where}.parts", proc.get("parts"))
         problems += _check_text_list(f"{where}.tools", proc.get("tools"))
         problems += _check_text_list(f"{where}.steps", proc.get("steps"), required=True)
+        problems += _check_donors(where, proc.get("donors"))
         hours = proc.get("labor_hours")
         if hours is not None:
             ok = (isinstance(hours, list) and len(hours) == 2 and all(isinstance(h, (int, float)) for h in hours)

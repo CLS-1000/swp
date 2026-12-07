@@ -141,6 +141,16 @@
         "Air filter, if it's torn or packed with debris",
         "Intake coupler or clamp, if the old one is cracked or worn"
       ],
+      "donors": [
+        {
+          "part": "Intake pipe or coupler",
+          "scope": "chassis_engine"
+        },
+        {
+          "part": "Air filter and clamps",
+          "scope": "generic"
+        }
+      ],
       "tools": [
         "Screwdriver or socket for the intake clamps",
         "Flashlight",
@@ -166,6 +176,16 @@
         "Matching intercooler coupler (OEM or silicone)",
         "New clamps (T-bolt clamps hold better than stock)"
       ],
+      "donors": [
+        {
+          "part": "Intercooler coupler",
+          "scope": "chassis_engine"
+        },
+        {
+          "part": "Clamps",
+          "scope": "generic"
+        }
+      ],
       "tools": [
         "Screwdriver or socket for the clamps",
         "Brake cleaner and a rag"
@@ -189,6 +209,16 @@
       "title": "Fix: Charge Pipe to the Throttle Body",
       "parts": [
         "New charge pipe, or just its O-ring and retaining clip if those are what's leaking"
+      ],
+      "donors": [
+        {
+          "part": "Charge pipe",
+          "scope": "chassis_engine"
+        },
+        {
+          "part": "O-ring and clip",
+          "scope": "generic"
+        }
       ],
       "tools": [
         "Flathead screwdriver for clips",
@@ -214,6 +244,12 @@
         "New diverter valve: the updated OEM piston valve ({fact:dv_part}) or an aftermarket metal-piston valve",
         "Or a diaphragm rebuild kit for the original valve"
       ],
+      "donors": [
+        {
+          "part": "Diverter valve",
+          "scope": "engine"
+        }
+      ],
       "tools": [
         "{fact:dv_tool}"
       ],
@@ -238,6 +274,16 @@
       "parts": [
         "New intercooler for the side that's cracked (OEM or same-type aftermarket)",
         "New couplers and clamps while it's out"
+      ],
+      "donors": [
+        {
+          "part": "Intercooler",
+          "scope": "chassis_engine"
+        },
+        {
+          "part": "Couplers and clamps",
+          "scope": "generic"
+        }
       ],
       "tools": [
         "Socket set",
