@@ -147,6 +147,15 @@ Intake side is open or blocked. Clear the debris, check the turbo inlet for dama
 - Air filter, if it's torn or packed with debris
 - Intake coupler or clamp, if the old one is cracked or worn
 
+**Donor Cars:**
+
+- Intake pipe or coupler (same body and engine):
+  - Audi A4 (Conv), 2005–2009 — 2.0T FSI (BPG/BWT) — B7 sedan/Avant/Cabrio [compiled]
+  - Audi A4 (4d,SW,Cnv), 2005–2008 — 2.0T FSI (BPG/BWT) — B7 sedan/Avant/Cabrio [compiled]
+- Air filter and clamps: not car-specific. Buy new.
+
+Donors come from shared body and engine-family data, not a parts catalog. Check the part number on the donor part against yours before you buy or pull it.
+
 **Tools:**
 
 - Screwdriver or socket for the intake clamps
@@ -172,6 +181,15 @@ Leak is at an intercooler coupler or clamp. Replace the coupler and clamps, clea
 - Matching intercooler coupler (OEM or silicone)
 - New clamps (T-bolt clamps hold better than stock)
 
+**Donor Cars:**
+
+- Intercooler coupler (same body and engine):
+  - Audi A4 (Conv), 2005–2009 — 2.0T FSI (BPG/BWT) — B7 sedan/Avant/Cabrio [compiled]
+  - Audi A4 (4d,SW,Cnv), 2005–2008 — 2.0T FSI (BPG/BWT) — B7 sedan/Avant/Cabrio [compiled]
+- Clamps: not car-specific. Buy new.
+
+Donors come from shared body and engine-family data, not a parts catalog. Check the part number on the donor part against yours before you buy or pull it.
+
 **Tools:**
 
 - Screwdriver or socket for the clamps
@@ -195,6 +213,15 @@ Leak is at the charge pipe to the throttle body. Replace the O-ring and clip, or
 **Parts:**
 
 - New charge pipe, or just its O-ring and retaining clip if those are what's leaking
+
+**Donor Cars:**
+
+- Charge pipe (same body and engine):
+  - Audi A4 (Conv), 2005–2009 — 2.0T FSI (BPG/BWT) — B7 sedan/Avant/Cabrio [compiled]
+  - Audi A4 (4d,SW,Cnv), 2005–2008 — 2.0T FSI (BPG/BWT) — B7 sedan/Avant/Cabrio [compiled]
+- O-ring and clip: not car-specific. Buy new.
+
+Donors come from shared body and engine-family data, not a parts catalog. Check the part number on the donor part against yours before you buy or pull it.
 
 **Tools:**
 
@@ -220,6 +247,19 @@ Leak is at the diverter valve. Replace it with the updated OEM valve or an after
 - New diverter valve: the updated OEM piston valve (06H145710D [ECS Tuning, B7 A4 2.0T diverter valves; listed for the B7 A4 2.0T; check fitment for other cars]) or an aftermarket metal-piston valve
 - Or a diaphragm rebuild kit for the original valve
 
+**Donor Cars:**
+
+- Diverter valve (same engine family):
+  - Audi A4 (Conv), 2005–2009 — 2.0T FSI (BPG/BWT) — B7 sedan/Avant/Cabrio [compiled]
+  - Audi A4 (4d,SW,Cnv), 2005–2008 — 2.0T FSI (BPG/BWT) — B7 sedan/Avant/Cabrio [compiled]
+  - Audi A3 (SW), 2006–2008 — 2.0T FSI (BPY) [compiled] Different engine code (BPY vs your BPG/BWT): match the part number first.
+  - Volkswagen Eos (Conv), 2007–2012 — 2.0T (BPY) [compiled] Different engine code (BPY vs your BPG/BWT): match the part number first.
+  - Volkswagen GTI (3d,5d), 2006–2008 — 2.0T FSI (BPY) [compiled] Different engine code (BPY vs your BPG/BWT): match the part number first.
+  - Volkswagen Jetta (4d), 2006–2008 — GLI / 2.0T only (BPY) [compiled] Different engine code (BPY vs your BPG/BWT): match the part number first.
+  - Volkswagen Passat (4d,SW), 2006–2008 — 2.0T option (BPY) [compiled] Different engine code (BPY vs your BPG/BWT): match the part number first.
+
+Donors come from shared body and engine-family data, not a parts catalog. Check the part number on the donor part against yours before you buy or pull it.
+
 **Tools:**
 
 - 5 mm Allen key, long reach or with a short extension [DAP, 2.0T diverter valve DIY; 2.0T FSI/TSI with the factory K03 turbo]
@@ -244,6 +284,15 @@ An intercooler tank or core is cracked. Replace that intercooler with new couple
 
 - New intercooler for the side that's cracked (OEM or same-type aftermarket)
 - New couplers and clamps while it's out
+
+**Donor Cars:**
+
+- Intercooler (same body and engine):
+  - Audi A4 (Conv), 2005–2009 — 2.0T FSI (BPG/BWT) — B7 sedan/Avant/Cabrio [compiled]
+  - Audi A4 (4d,SW,Cnv), 2005–2008 — 2.0T FSI (BPG/BWT) — B7 sedan/Avant/Cabrio [compiled]
+- Couplers and clamps: not car-specific. Buy new.
+
+Donors come from shared body and engine-family data, not a parts catalog. Check the part number on the donor part against yours before you buy or pull it.
 
 **Tools:**
 

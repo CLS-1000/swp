@@ -78,7 +78,7 @@ Audi,80,4d,100.2,u,f,1988,1992,,,001860,structural,edc,
 Audi,"80,90",4d,100.2,u,f,1988,1992,,,001860,structural,edc,
 Audi,90,4d,102.8,u,f,1993,1995,,,001870,structural,edc,
 Audi,A3,SW,101.5,u,"f,4",2006,2012,,,001910,structural,edc,
-Audi,A3,SW,101.5,u,"f,4",2006,2012,,,EA113-20T,engine-loop,compiled,2.0T FSI (BPY)
+Audi,A3,SW,101.5,u,"f,4",2006,2008,,,EA113-20T,engine-loop,compiled,2.0T FSI (BPY)
 Audi,A3,SW,101.5,u,"f,4",2006,2012,,,EA888-G2,engine-loop,compiled,2.0 TFSI
 Audi,A3,4d,103.8,u,"f,4",2015,2020,,,EA888-G3,engine-loop,compiled,2.0 TFSI
 Audi,A3,4d,103.8,u,"f,4",2015,2020,,,VW-MQB,platform,compiled,
@@ -89,7 +89,7 @@ Audi,A4,"4d, SW",104.3,u,"f,4",2002,2005,,,001890,structural,edc,
 Audi,A4,Conv,104.3,u,"f,4",2005,2009,,Conv stays on old body,001891,structural,edc,
 Audi,A4,Conv,104.3,u,"f,4",2005,2009,,Conv stays on old body,EA113-20T,engine-loop,compiled,2.0T FSI (BPG/BWT) — B7 sedan/Avant/Cabrio
 Audi,A4,"4d,SW,Cnv",104.3,u,"f,4",2005,2012,,Also S4,001891,structural,edc,
-Audi,A4,"4d,SW,Cnv",104.3,u,"f,4",2005,2012,,Also S4,EA113-20T,engine-loop,compiled,2.0T FSI (BPG/BWT) — B7 sedan/Avant/Cabrio
+Audi,A4,"4d,SW,Cnv",104.3,u,"f,4",2005,2008,,Also S4,EA113-20T,engine-loop,compiled,2.0T FSI (BPG/BWT) — B7 sedan/Avant/Cabrio
 Audi,A4,4d,110.6,u,"f,4",2009,2012,A5,,001900,structural,edc,
 Audi,A4,4d,110.6,u,"f,4",2009,2012,A5,,EA888-G2,engine-loop,compiled,2.0 TFSI
 Audi,A4,4d,111.0,u,"f,4",2017,2025,,,EA888-G3,engine-loop,compiled,2.0 TFSI
@@ -2863,6 +2863,7 @@ Volkswagen,Eos,Conv,101.5,u,f,2007,2012,,Mild restyle,EA113-20T,engine-loop,comp
 Volkswagen,Eos,Conv,101.5,u,f,2007,2012,,Mild restyle,EA888-G2,engine-loop,compiled,2.0 TSI
 Volkswagen,EuroVan,Van,115,u,r,1993,2003,,,005130,structural,edc,
 Volkswagen,Fox,"2d,4d,SW",92.8,u,f,1987,1993,,,004490,structural,edc,
+Volkswagen,GTI,"3d,5d",101.5,u,f,2006,2008,,MkV,EA113-20T,engine-loop,compiled,2.0T FSI (BPY)
 Volkswagen,GTI,5d,103.8,u,f,2015,2021,,,EA888-G3,engine-loop,compiled,2.0 TSI
 Volkswagen,GTI,5d,103.8,u,f,2015,2021,,,VW-MQB,platform,compiled,
 Volkswagen,GTI,5d,103.6,u,f,2022,2025,,,EA888-G3,engine-loop,compiled,2.0 TSI
@@ -2879,7 +2880,7 @@ Volkswagen,Jetta,"2d,4d",97.3,u,f,1985,1992,,,001421,structural,edc,
 Volkswagen,Jetta,"4d, SW",98.9,u,f,1999,2005,,,001441,structural,edc,
 Volkswagen,Jetta,4d,98.9,u,f,1999,2005,,,001441,structural,edc,
 Volkswagen,Jetta,4d,101.5,u,f,2006,2010,,,001451,structural,edc,
-Volkswagen,Jetta,4d,101.5,u,f,2006,2010,,,EA113-20T,engine-loop,compiled,GLI / 2.0T only (BPY)
+Volkswagen,Jetta,4d,101.5,u,f,2006,2008,,,EA113-20T,engine-loop,compiled,GLI / 2.0T only (BPY)
 Volkswagen,Jetta,4d,101.5,u,f,2006,2010,,,EA888-G2,engine-loop,compiled,GLI 2.0 TSI only
 Volkswagen,Jetta,4d,104.3,u,f,2011,2012,,Also GLI,007520,structural,edc,
 Volkswagen,Jetta,4d,104.3,u,f,2011,2012,,Also GLI,EA888-G2,engine-loop,compiled,GLI 2.0 TSI only
@@ -2894,11 +2895,11 @@ Volkswagen,New Beetle,2d,98.9,u,f,1998,2010,,,005720,structural,edc,
 Volkswagen,Passat,"5d,SW",103.3,u,f,1990,1997,,,004700,structural,edc,
 Volkswagen,Passat,"5d,SW",106.4,u,"f,4",1998,2005,Audi A6(98-04),,001931,structural,edc,
 Volkswagen,Passat,"4d,SW",106.7,u,"f,4",2006,2012,,,006530,structural,edc,
-Volkswagen,Passat,"4d,SW",106.7,u,"f,4",2006,2012,,,EA113-20T,engine-loop,compiled,2.0T option (BPY)
+Volkswagen,Passat,"4d,SW",106.7,u,"f,4",2006,2008,,,EA113-20T,engine-loop,compiled,2.0T option (BPY)
 Volkswagen,Passat,"4d,SW",106.7,u,"f,4",2006,2012,,,EA888-G2,engine-loop,compiled,2.0 TSI option
 Volkswagen,Passat,"4d,SW",106.7,u,"f,4",2006,2012,,,VR6-36,engine-loop,compiled,3.6 VR6 option
 Volkswagen,Passat,"5d,SW",106.7,u,"f,4",2006,2012,,,006530,structural,edc,
-Volkswagen,Passat,"5d,SW",106.7,u,"f,4",2006,2012,,,EA113-20T,engine-loop,compiled,2.0T option (BPY)
+Volkswagen,Passat,"5d,SW",106.7,u,"f,4",2006,2008,,,EA113-20T,engine-loop,compiled,2.0T option (BPY)
 Volkswagen,Passat,"5d,SW",106.7,u,"f,4",2006,2012,,,EA888-G2,engine-loop,compiled,2.0 TSI option
 Volkswagen,Passat,"5d,SW",106.7,u,"f,4",2006,2012,,,VR6-36,engine-loop,compiled,3.6 VR6 option
 Volkswagen,Passat,4d,110.4,u,"f,4",2012,2012,,New,007230,structural,edc,
