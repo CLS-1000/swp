@@ -60,3 +60,8 @@ spw serve                       # http://127.0.0.1:8765, localhost only
 - LLM is used only with `ANTHROPIC_API_KEY` set (`SPW_CHAT_MODEL` to override the model). No key or no network: gate prompts and retrieved snippets are shown verbatim.
 - Every turn appends `COMMIT:` / `SAFEGUARD:` rows to `assets/diag.db` (`diag_events`); contexts include `CHAT-Q`, `CHAT-CONFIRM`, `PENDING-<gate>`.
 - Packs live in `packs/*.json`. Pack prose may not contain digits; numbers come from specs only.
+
+## Rights
+
+© Matthew J. Lakamp. All rights reserved. This is not open source; see [`LICENSE`](LICENSE).
+Issues are welcome; outside pull requests are not accepted.
